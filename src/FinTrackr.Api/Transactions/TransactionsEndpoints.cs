@@ -1,0 +1,28 @@
+﻿using FinTrackr.Application.Common.Dtos;
+using FinTrackr.Application.Transactions.Gets;
+
+using Microsoft.AspNetCore.Http.HttpResults;
+
+namespace FinTrackr.Api.Transactions;
+
+public static class TransactionsEndpoints
+{
+    public static IEndpointRouteBuilder MapTransactionsEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/transactions")
+            .WithTags("Transactions");
+
+        group.MapGet("/", GetTransactionsAsync)
+            .WithName("GetTransactions")
+            .Produces(StatusCodes.Status200OK);
+
+        return app;
+    }
+
+    private static async Task<Ok<PagedList<TransactionDto>>> GetTransactionsAsync([AsParameters] GetTransactionsQuery query, GetTransactionsHandler handler, CancellationToken cancellationToken)
+    {
+        var result = await handler.HandleAsync(query, cancellationToken);
+
+        return TypedResults.Ok(result);
+    }
+}
