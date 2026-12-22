@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 
 namespace FinTrackr.Infrastructure;
 
@@ -9,8 +9,8 @@ internal sealed partial class InfrastructureSettings
 {
     private InfrastructureSettings(string dataDirectoryPath, string databaseFileName)
     {
-        this.DataDirectoryPath = dataDirectoryPath;
-        this.DatabaseFileName = databaseFileName;
+        DataDirectoryPath = dataDirectoryPath;
+        DatabaseFileName = databaseFileName;
     }
 
     /// <summary>

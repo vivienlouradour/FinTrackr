@@ -1,5 +1,4 @@
-﻿using FinTrackr.Application.Common.Interfaces;
-
+using FinTrackr.Application.Common.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
 
@@ -10,9 +9,9 @@ namespace FinTrackr.Testing;
 /// </summary>
 public class FinTrackrTestHostBuilder
 {
-    private readonly List<Func<IFinTrackrDbContext, Task>> seeders = [];
+    private readonly List<Func<IFinTrackrDbContext, Task>> _seeders = [];
 
-    private TimeProvider? timeProvider = null;
+    private TimeProvider? _timeProvider = null;
 
     private FinTrackrTestHostBuilder()
     {
@@ -30,7 +29,7 @@ public class FinTrackrTestHostBuilder
     /// <returns>The same builder so additional calls can be chained.</returns>
     public FinTrackrTestHostBuilder WithTime(DateTime time)
     {
-        this.timeProvider = new FakeTimeProvider(time);
+        _timeProvider = new FakeTimeProvider(time);
         return this;
     }
 
@@ -41,7 +40,7 @@ public class FinTrackrTestHostBuilder
     /// <returns>The same builder so additional calls can be chained.</returns>
     public FinTrackrTestHostBuilder WithSeedData(Func<IFinTrackrDbContext, Task> seed)
     {
-        this.seeders.Add(seed);
+        _seeders.Add(seed);
         return this;
     }
 
@@ -51,7 +50,7 @@ public class FinTrackrTestHostBuilder
     /// <returns>The running test host.</returns>
     public async Task<FinTrackrTestHost> BuildAsync()
     {
-        var factory = new FinTrackrHostApiFactory(this.timeProvider);
+        var factory = new FinTrackrHostApiFactory(_timeProvider);
         HttpClient? client = null;
 
         try
@@ -62,7 +61,7 @@ public class FinTrackrTestHostBuilder
             // Seed data
             await using var scope = factory.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<IFinTrackrDbContext>();
-            foreach (var seeder in this.seeders)
+            foreach (var seeder in _seeders)
             {
                 await seeder(dbContext);
             }

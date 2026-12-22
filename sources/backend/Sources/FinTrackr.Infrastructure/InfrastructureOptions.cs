@@ -1,4 +1,4 @@
-﻿namespace FinTrackr.Infrastructure;
+namespace FinTrackr.Infrastructure;
 
 /// <summary>
 /// Represents the infrastructure options read from the application configuration.

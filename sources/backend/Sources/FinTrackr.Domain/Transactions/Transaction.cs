@@ -1,4 +1,4 @@
-﻿using FinTrackr.Domain.Common.Exceptions;
+using FinTrackr.Domain.Common.Exceptions;
 using FinTrackr.Domain.Common.Models;
 
 namespace FinTrackr.Domain.Transactions;
@@ -51,12 +51,12 @@ public sealed class Transaction : AuditableEntity
     /// <summary>
     /// Gets the total cost of the transaction.
     /// </summary>
-    public decimal Cost => this.Quantity * this.Price;
+    public decimal Cost => Quantity * Price;
 
     /// <summary>
     /// Gets the total cost of the transaction (including fees).
     /// </summary>
-    public decimal TotalCost => this.Cost + this.Fees;
+    public decimal TotalCost => Cost + Fees;
 
     /// <summary>
     /// Gets the comment associated with the transaction.

@@ -1,6 +1,5 @@
-﻿using FinTrackr.Infrastructure.Persistence;
+using FinTrackr.Infrastructure.Persistence;
 using FinTrackr.Infrastructure.Persistence.Interceptors;
-
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -17,9 +16,9 @@ namespace FinTrackr.Testing;
 /// </summary>
 public class FinTrackrHostApiFactory : WebApplicationFactory<Program>
 {
-    private readonly string connectionString = $"Data Source={Guid.NewGuid():N};Mode=Memory;Cache=Shared";
-    private readonly TimeProvider? timeProvider;
-    private readonly SqliteConnection connection;
+    private readonly string _connectionString = $"Data Source={Guid.NewGuid():N};Mode=Memory;Cache=Shared";
+    private readonly TimeProvider? _timeProvider;
+    private readonly SqliteConnection _connection;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="FinTrackrHostApiFactory"/> class.
@@ -27,12 +26,12 @@ public class FinTrackrHostApiFactory : WebApplicationFactory<Program>
     /// <param name="timeProvider">The time provider used by the API, or <see langword="null"/> to keep the default one.</param>
     public FinTrackrHostApiFactory(TimeProvider? timeProvider = null)
     {
-        this.timeProvider = timeProvider;
+        _timeProvider = timeProvider;
 
         // Create and open the SQLite connection for in-memory database
         // Keep the connection open for the lifetime of the factory to ensure the in-memory database persists across requests
-        this.connection = new SqliteConnection(this.connectionString);
-        this.connection.Open();
+        _connection = new SqliteConnection(_connectionString);
+        _connection.Open();
     }
 
     /// <inheritdoc/>
@@ -51,15 +50,14 @@ public class FinTrackrHostApiFactory : WebApplicationFactory<Program>
             services.RemoveAll<IDbContextOptionsConfiguration<FinTrackrDbContext>>();
             services.AddDbContext<FinTrackrDbContext>((serviceProvider, options) =>
             {
-                options.UseSqlite(this.connection);
-                var s = serviceProvider.GetRequiredService<AuditingInterceptor>();
-                options.AddInterceptors(s);
+                options.UseSqlite(_connection);
+                options.AddInterceptors(serviceProvider.GetRequiredService<AuditingInterceptor>());
             });
 
-            if (this.timeProvider is not null)
+            if (_timeProvider is not null)
             {
                 services.RemoveAll<TimeProvider>();
-                services.AddSingleton(this.timeProvider);
+                services.AddSingleton(_timeProvider);
             }
         });
     }
@@ -71,7 +69,7 @@ public class FinTrackrHostApiFactory : WebApplicationFactory<Program>
 
         if (disposing)
         {
-            this.connection.Dispose();
+            _connection.Dispose();
         }
     }
 }
