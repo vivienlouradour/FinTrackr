@@ -11,6 +11,7 @@ builder.Services
     .AddApplication()
     .AddInfrastructure(builder.Configuration)
     .AddOpenApi()
+    .AddProblemDetails()
     .ConfigureHttpJsonOptions(options =>
     {
         // Reject request bodies with missing properties instead of silently using default values
@@ -27,6 +28,9 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
+
+// Return error responses without a body as problem details
+app.UseStatusCodePages();
 
 app.UseHttpsRedirection();
 

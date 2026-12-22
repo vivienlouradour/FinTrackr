@@ -4,6 +4,7 @@ using FinTrackr.Application.Common.Dtos;
 using FinTrackr.Application.Transactions;
 using FinTrackr.Application.Transactions.Get;
 using FinTrackr.Domain.Transactions;
+using FinTrackr.Tests.Helpers;
 
 namespace FinTrackr.Tests.Transactions;
 
@@ -237,7 +238,7 @@ public class GetTransactionsTests
         var result = await host.Client.GetAsync($"{Url}?{parameterName}=invalid");
 
         // Assert
-        result.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.BadRequest);
     }
 
     private static Task<FinTrackrTestHost> BuildHostAsync(params Transaction[] dbTransactions)

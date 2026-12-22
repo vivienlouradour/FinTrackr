@@ -6,6 +6,7 @@ using FinTrackr.Application.Common.Dtos;
 using FinTrackr.Application.Transactions;
 using FinTrackr.Application.Transactions.Create;
 using FinTrackr.Domain.Transactions;
+using FinTrackr.Tests.Helpers;
 
 namespace FinTrackr.Tests.Transactions;
 
@@ -104,19 +105,20 @@ public class CreateTransactionTests
         var result = await host.Client.PostAsJsonAsync(Url, CreateBodyWithout(propertyName));
 
         // Assert
-        await AssertRejectedAsync(host, result);
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.BadRequest);
+        await AssertNoTransactionAsync(host);
     }
 
     [TestMethod]
     public async Task CreateTransaction_WithEmptyAccountId_ShouldReturnBadRequest()
     {
-        await AssertInvalidCommandAsync(s_validCommand with { AccountId = Guid.Empty }, "accountId");
+        await AssertInvalidCommandAsync(s_validCommand with { AccountId = Guid.Empty }, "Cannot be null or default. (Parameter 'accountId')");
     }
 
     [TestMethod]
     public async Task CreateTransaction_WithEmptyAssetId_ShouldReturnBadRequest()
     {
-        await AssertInvalidCommandAsync(s_validCommand with { AssetId = Guid.Empty }, "assetId");
+        await AssertInvalidCommandAsync(s_validCommand with { AssetId = Guid.Empty }, "Cannot be null or default. (Parameter 'assetId')");
     }
 
     [TestMethod]
@@ -124,7 +126,7 @@ public class CreateTransactionTests
     {
         var time = DateTime.SpecifyKind(s_utcNow, DateTimeKind.Unspecified);
 
-        await AssertInvalidCommandAsync(s_validCommand with { Time = time }, "time");
+        await AssertInvalidCommandAsync(s_validCommand with { Time = time }, "Must be in UTC format (found 'Unspecified'). (Parameter 'time')");
     }
 
     private static Task<FinTrackrTestHost> BuildHostAsync()
@@ -154,7 +156,7 @@ public class CreateTransactionTests
         return transaction;
     }
 
-    private static async Task AssertInvalidCommandAsync(CreateTransactionCommand command, string expectedParameterName)
+    private static async Task AssertInvalidCommandAsync(CreateTransactionCommand command, string expectedDetail)
     {
         // Arrange
         await using var host = await BuildHostAsync();
@@ -163,17 +165,12 @@ public class CreateTransactionTests
         var result = await host.Client.PostAsJsonAsync(Url, command);
 
         // Assert
-        await AssertRejectedAsync(host, result);
-
-        var problem = await result.Content.ReadFromJsonAsync<JsonObject>();
-        problem.Should().NotBeNull();
-        problem["detail"]!.GetValue<string>().Should().Contain(expectedParameterName);
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.BadRequest, expectedDetail);
+        await AssertNoTransactionAsync(host);
     }
 
-    private static async Task AssertRejectedAsync(FinTrackrTestHost host, HttpResponseMessage response)
+    private static async Task AssertNoTransactionAsync(FinTrackrTestHost host)
     {
-        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-
         var transactions = await host.Client.GetFromJsonAsync<PagedList<TransactionDto>>(Url);
         transactions.Should().NotBeNull();
         transactions.TotalCount.Should().Be(0);

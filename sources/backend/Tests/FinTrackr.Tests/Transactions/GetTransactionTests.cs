@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using FinTrackr.Application.Transactions;
 using FinTrackr.Domain.Transactions;
+using FinTrackr.Tests.Helpers;
 
 namespace FinTrackr.Tests.Transactions;
 
@@ -39,7 +40,7 @@ public class GetTransactionTests
         var result = await host.Client.GetAsync($"{Url}/{Guid.NewGuid()}");
 
         // Assert
-        result.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.NotFound);
     }
 
     [TestMethod]
@@ -52,7 +53,7 @@ public class GetTransactionTests
         var result = await host.Client.GetAsync($"{Url}/invalid");
 
         // Assert
-        result.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.NotFound);
     }
 
     private static Task<FinTrackrTestHost> BuildHostAsync(params Transaction[] dbTransactions)

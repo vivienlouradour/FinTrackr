@@ -26,11 +26,11 @@ public static class TransactionsEndpoints
             .WithTags("Transactions");
 
         group.MapGet("/", GetTransactionsAsync)
-            .WithName(GetTransactionsEndpointName)
-            .Produces(StatusCodes.Status200OK);
+            .WithName(GetTransactionsEndpointName);
 
         group.MapGet("/{id:guid}", GetTransactionAsync)
-            .WithName(GetTransactionEndpointName);
+            .WithName(GetTransactionEndpointName)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapPost("/", CreateTransactionAsync)
             .WithName(CreateTransactionEndpointName);
