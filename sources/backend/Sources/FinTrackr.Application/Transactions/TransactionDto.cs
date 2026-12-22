@@ -1,6 +1,6 @@
 using FinTrackr.Domain.Transactions;
 
-namespace FinTrackr.Application.Transactions.Gets;
+namespace FinTrackr.Application.Transactions;
 
 /// <summary>
 /// Represents a transaction returned to API clients.

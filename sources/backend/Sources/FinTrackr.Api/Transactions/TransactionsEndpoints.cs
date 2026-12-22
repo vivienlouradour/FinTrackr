@@ -1,5 +1,6 @@
 using FinTrackr.Application.Common.Dtos;
-using FinTrackr.Application.Transactions.Gets;
+using FinTrackr.Application.Transactions;
+using FinTrackr.Application.Transactions.Get;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace FinTrackr.Api.Transactions;

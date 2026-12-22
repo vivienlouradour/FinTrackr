@@ -29,7 +29,7 @@ Migrations are applied when the API starts. Never edit generated migration files
 
 ## Conventions
 
-- **Use case**: `FinTrackr.Application/<Feature>/<UseCase>/` holds the query or command (record), its handler (`HandleAsync`) and its result or DTO. `Transactions/Gets` is the reference example.
+- **Use case**: `FinTrackr.Application/<Feature>/<UseCase>/` holds the query or command (record), its handler (`HandleAsync`) and its result or DTO. `Transactions/Get` is the reference example.
 - **Handlers**: plain classes, no MediatR. Register them in the feature's `DependencyInjection.cs`. Access data through `IFinTrackrDbContext`, without a repository layer.
 - **Endpoints**: `FinTrackr.Api/<Feature>/<Feature>Endpoints.cs`. They only call the handler and return `TypedResults`; never expose entities.
 - **Entities**: private setters and constructor, created through a static `Create` that validates with `DomainArgumentException`. Map them in `FinTrackr.Infrastructure/Persistence/Configurations`.
