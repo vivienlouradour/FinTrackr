@@ -1,0 +1,2 @@
+# Always use LF, in Git and in the working tree, on every OS
+* text=auto eol=lf
