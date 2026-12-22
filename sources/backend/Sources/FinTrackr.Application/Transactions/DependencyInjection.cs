@@ -17,6 +17,7 @@ internal static class DependencyInjection
     {
         // Register transaction-related services here
         services.AddScoped<GetTransactionsHandler>();
+        services.AddScoped<GetTransactionHandler>();
 
         return services;
     }

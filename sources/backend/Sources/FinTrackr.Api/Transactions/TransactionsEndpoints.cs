@@ -10,6 +10,9 @@ namespace FinTrackr.Api.Transactions;
 /// </summary>
 public static class TransactionsEndpoints
 {
+    private const string GetTransactionsEndpointName = "GetTransactions";
+    private const string GetTransactionEndpointName = "GetTransaction";
+
     /// <summary>
     /// Maps the transactions endpoints.
     /// </summary>
@@ -17,12 +20,15 @@ public static class TransactionsEndpoints
     /// <returns>The same route builder so additional calls can be chained.</returns>
     public static IEndpointRouteBuilder MapTransactionsEndpoints(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/transactions")
+        var group = app.MapGroup("/transactions")
             .WithTags("Transactions");
 
         group.MapGet("/", GetTransactionsAsync)
-            .WithName("GetTransactions")
+            .WithName(GetTransactionsEndpointName)
             .Produces(StatusCodes.Status200OK);
+
+        group.MapGet("/{id:guid}", GetTransactionAsync)
+            .WithName(GetTransactionEndpointName);
 
         return app;
     }
@@ -32,5 +38,12 @@ public static class TransactionsEndpoints
         var result = await handler.HandleAsync(query, cancellationToken);
 
         return TypedResults.Ok(result);
+    }
+
+    private static async Task<Results<Ok<TransactionDto>, NotFound>> GetTransactionAsync(Guid id, GetTransactionHandler handler, CancellationToken cancellationToken)
+    {
+        var result = await handler.HandleAsync(new GetTransactionQuery(id), cancellationToken);
+
+        return result is null ? TypedResults.NotFound() : TypedResults.Ok(result);
     }
 }
