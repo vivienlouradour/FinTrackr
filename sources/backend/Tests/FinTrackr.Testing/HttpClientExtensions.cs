@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.WebUtilities;
+﻿using System.Globalization;
+
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace FinTrackr.Testing;
 
@@ -22,10 +24,21 @@ public static class HttpClientExtensions
                 .Where(p => p.GetValue(parameters) is not null)
                 .ToDictionary(
                     p => p.Name,
-                    p => p.GetValue(parameters)!.ToString()) ?? [];
+                    p => FormatValue(p.GetValue(parameters)!)) ?? [];
 
         var query = QueryHelpers.AddQueryString(url, queryParameters);
 
         return client.GetAsync(query);
+    }
+
+    private static string? FormatValue(object value)
+    {
+        return value switch
+        {
+            // Round-trip format, to keep the full precision and the UTC kind
+            DateTime dateTime => dateTime.ToString("O", CultureInfo.InvariantCulture),
+            IFormattable formattable => formattable.ToString(null, CultureInfo.InvariantCulture),
+            _ => value.ToString(),
+        };
     }
 }
