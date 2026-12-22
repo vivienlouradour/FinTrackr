@@ -62,18 +62,14 @@ public class GetTransactionsTests
 
     private static Transaction[] GenerateDbTransactions(DateTime now, int count)
     {
-        return [.. Enumerable.Range(1, count).Select(i =>
-        {
-            var iDesc = count - i;
-            return Transaction.Create(
-                accountId: new Guid($"{i}0000000-0000-0000-0000-000000000001"),
-                assetId: new Guid($"{i}0000000-0000-0000-0000-000000000002"),
+        return [.. Enumerable.Range(1, count).Select(i => Transaction.Create(
+                accountId: new Guid($"10000000-0000-0000-0000-{i:D12}"),
+                assetId: new Guid($"20000000-0000-0000-0000-{i:D12}"),
                 type: TransactionType.Buy,
                 time: now.AddDays(i - count - 1),
                 quantity: 10,
                 price: 100,
                 fees: 1,
-                comment: "Test transaction 1");
-        })];
+                comment: "Test transaction 1"))];
     }
 }
