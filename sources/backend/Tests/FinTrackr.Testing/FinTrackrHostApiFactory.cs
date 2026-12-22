@@ -12,12 +12,19 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace FinTrackr.Testing;
 
+/// <summary>
+/// Hosts the FinTrackr API in memory, backed by an in-memory SQLite database.
+/// </summary>
 public class FinTrackrHostApiFactory : WebApplicationFactory<Program>
 {
     private readonly string connectionString = $"Data Source={Guid.NewGuid():N};Mode=Memory;Cache=Shared";
     private readonly TimeProvider? timeProvider;
     private readonly SqliteConnection connection;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="FinTrackrHostApiFactory"/> class.
+    /// </summary>
+    /// <param name="timeProvider">The time provider used by the API, or <see langword="null"/> to keep the default one.</param>
     public FinTrackrHostApiFactory(TimeProvider? timeProvider = null)
     {
         this.timeProvider = timeProvider;
@@ -28,6 +35,7 @@ public class FinTrackrHostApiFactory : WebApplicationFactory<Program>
         this.connection.Open();
     }
 
+    /// <inheritdoc/>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
@@ -56,6 +64,7 @@ public class FinTrackrHostApiFactory : WebApplicationFactory<Program>
         });
     }
 
+    /// <inheritdoc/>
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);

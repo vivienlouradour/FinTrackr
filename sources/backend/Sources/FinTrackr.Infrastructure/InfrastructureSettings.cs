@@ -2,6 +2,9 @@
 
 namespace FinTrackr.Infrastructure;
 
+/// <summary>
+/// Represents the validated infrastructure settings.
+/// </summary>
 internal sealed partial class InfrastructureSettings
 {
     private InfrastructureSettings(string dataDirectoryPath, string databaseFileName)
@@ -20,6 +23,12 @@ internal sealed partial class InfrastructureSettings
     /// </summary>
     public string DatabaseFileName { get; }
 
+    /// <summary>
+    /// Validates the options and converts them to settings.
+    /// </summary>
+    /// <param name="options">The options to parse.</param>
+    /// <returns>The validated settings.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when an option is invalid.</exception>
     public static InfrastructureSettings Parse(InfrastructureOptions options)
     {
         if (!DatabaseFileNameRegex().IsMatch(options.DatabaseFileName))
@@ -32,9 +41,9 @@ internal sealed partial class InfrastructureSettings
             throw new InvalidOperationException($"Incorrect '{InfrastructureOptions.SectionName}:{nameof(options.DatabaseFileName)}' option : '{options.DatabaseFileName}. Cannot be empty.");
         }
 
-        var dataDirectoryFullPath = Path.IsPathFullyQualified(options.DataDirectory) ?
-            Path.GetFullPath(options.DataDirectory) :
-            Path.GetFullPath(options.DataDirectory, AppContext.BaseDirectory);
+        var dataDirectoryFullPath = Path.IsPathFullyQualified(options.DataDirectory)
+            ? Path.GetFullPath(options.DataDirectory)
+            : Path.GetFullPath(options.DataDirectory, AppContext.BaseDirectory);
 
         return new InfrastructureSettings(dataDirectoryFullPath, options.DatabaseFileName);
     }

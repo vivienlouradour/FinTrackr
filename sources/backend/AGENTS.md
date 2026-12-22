@@ -18,7 +18,7 @@ ASP.NET Core (.NET 10) minimal API with EF Core and SQLite. See the [root AGENTS
 Run from this directory:
 
 ```shell
-dotnet run --project Sources/FinTrackr.Api    # http://localhost:5212, Swagger UI on /swagger
+dotnet run --project Sources/FinTrackr.Api    # http://localhost:5212, Scalar UI on /scalar, OpenAPI document on /openapi/v1.json
 dotnet build FinTrackr.slnx                  # CI adds -warnaserror: do not introduce warnings
 dotnet test FinTrackr.slnx
 dotnet format FinTrackr.slnx
@@ -36,4 +36,4 @@ Migrations are applied when the API starts. Never edit generated migration files
 - **Money and quantities**: always `decimal`.
 - **Dates**: always UTC. Get the current time from the injected `TimeProvider`, not `DateTime.UtcNow`.
 - **Packages**: versions go in `Directory.Packages.props`, never in a `.csproj`.
-- **Tests**: go through the HTTP API with `FinTrackrTestHostBuilder` (in-memory SQLite). MSTest and AwesomeAssertions.
+- **Tests**: go through the HTTP API with `FinTrackrTestHostBuilder` (in-memory SQLite). MSTest and AwesomeAssertions. Use "Arrange, Act, Assert" convention.

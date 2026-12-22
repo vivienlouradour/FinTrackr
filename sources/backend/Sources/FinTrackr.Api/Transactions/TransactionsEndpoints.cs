@@ -5,8 +5,16 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace FinTrackr.Api.Transactions;
 
+/// <summary>
+/// Provides the HTTP endpoints of the transactions feature.
+/// </summary>
 public static class TransactionsEndpoints
 {
+    /// <summary>
+    /// Maps the transactions endpoints.
+    /// </summary>
+    /// <param name="app">The route builder to add the endpoints to.</param>
+    /// <returns>The same route builder so additional calls can be chained.</returns>
     public static IEndpointRouteBuilder MapTransactionsEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/transactions")

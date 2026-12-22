@@ -51,17 +51,6 @@ internal sealed class TransactionConfiguration : AuditableEntityConfiguration<Tr
         // Indexes
         builder.HasIndex(x => x.AccountId);
         builder.HasIndex(x => x.AssetId);
-
-        // Relationships
-        //builder.HasOne<Account>()
-        //    .WithMany()
-        //    .HasForeignKey(x => x.AccountId)
-        //    .OnDelete(DeleteBehavior.Restrict);
-
-        //builder.HasOne<Asset>()
-        //.WithMany()
-        //.HasForeignKey(x => x.AssetId)
-        //.OnDelete(DeleteBehavior.Restrict);
     }
 }
 
