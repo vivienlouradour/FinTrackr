@@ -1,6 +1,6 @@
 using FinTrackr.Application.Common.Dtos;
 
-namespace FinTrackr.Application.Transactions.Gets;
+namespace FinTrackr.Application.Transactions.Get;
 
 /// <summary>
 /// Represents a query for retrieving transactions, with optional filters.

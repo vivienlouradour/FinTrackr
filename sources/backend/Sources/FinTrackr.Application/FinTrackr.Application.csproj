@@ -20,7 +20,6 @@
 
   <ItemGroup>
     <Folder Include="Transactions\Import\Importers\" />
-    <Folder Include="Transactions\Create\" />
   </ItemGroup>
 
 </Project>

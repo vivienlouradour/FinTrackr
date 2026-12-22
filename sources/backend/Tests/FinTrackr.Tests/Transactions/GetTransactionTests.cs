@@ -1,0 +1,85 @@
+using System.Net;
+using System.Net.Http.Json;
+using FinTrackr.Application.Transactions;
+using FinTrackr.Domain.Transactions;
+using FinTrackr.Tests.Helpers;
+
+namespace FinTrackr.Tests.Transactions;
+
+[TestClass]
+public class GetTransactionTests
+{
+    private const string Url = "/api/transactions";
+
+    private static readonly DateTime s_utcNow = new(2026, 12, 21, 21, 0, 0, DateTimeKind.Utc);
+
+    [TestMethod]
+    public async Task GetTransaction_WithExistingId_ShouldReturnTransaction()
+    {
+        // Arrange
+        var expected = CreateDbTransaction("Expected");
+        await using var host = await BuildHostAsync(CreateDbTransaction("Before"), expected, CreateDbTransaction("After"));
+
+        // Act
+        var result = await host.Client.GetAsync($"{Url}/{expected.Id}");
+
+        // Assert
+        result.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        var transaction = await result.Content.ReadFromJsonAsync<TransactionDto>();
+        transaction.Should().Be(TransactionDto.FromModel(expected));
+        transaction.Time.Kind.Should().Be(DateTimeKind.Utc);
+    }
+
+    [TestMethod]
+    public async Task GetTransaction_WithUnknownId_ShouldReturnNotFound()
+    {
+        // Arrange
+        await using var host = await BuildHostAsync(CreateDbTransaction("Other"));
+
+        // Act
+        var result = await host.Client.GetAsync($"{Url}/{Guid.NewGuid()}");
+
+        // Assert
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.NotFound);
+    }
+
+    [TestMethod]
+    public async Task GetTransaction_WithMalformedId_ShouldReturnNotFound()
+    {
+        // Arrange
+        await using var host = await BuildHostAsync();
+
+        // Act
+        var result = await host.Client.GetAsync($"{Url}/invalid");
+
+        // Assert
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.NotFound);
+    }
+
+    private static Task<FinTrackrTestHost> BuildHostAsync(params Transaction[] dbTransactions)
+    {
+        return FinTrackrTestHostBuilder
+            .Create
+            .WithTime(s_utcNow)
+            .WithSeedData(async db =>
+            {
+                db.Transactions.AddRange(dbTransactions);
+                await db.SaveChangesAsync(CancellationToken.None);
+            })
+            .BuildAsync();
+    }
+
+    private static Transaction CreateDbTransaction(string comment)
+    {
+        return Transaction.Create(
+            accountId: Guid.NewGuid(),
+            assetId: Guid.NewGuid(),
+            type: TransactionType.Sell,
+            time: s_utcNow.AddDays(-1),
+            quantity: 10.5m,
+            price: 100.25m,
+            fees: 1.1m,
+            comment: comment);
+    }
+}

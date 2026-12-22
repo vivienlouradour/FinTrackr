@@ -2,7 +2,7 @@ using FinTrackr.Application.Common.Dtos;
 using FinTrackr.Application.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace FinTrackr.Application.Transactions.Gets;
+namespace FinTrackr.Application.Transactions.Get;
 
 /// <summary>
 /// Handles queries for retrieving paginated transaction records.

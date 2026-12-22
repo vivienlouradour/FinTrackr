@@ -1,3 +1,4 @@
+using FinTrackr.Api.Common;
 using FinTrackr.Api.Transactions;
 using FinTrackr.Application;
 using FinTrackr.Infrastructure;
@@ -9,7 +10,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services
     .AddApplication()
     .AddInfrastructure(builder.Configuration)
-    .AddOpenApi();
+    .AddOpenApi()
+    .AddProblemDetails()
+    .ConfigureHttpJsonOptions(options =>
+    {
+        // Reject request bodies with missing properties instead of silently using default values
+        options.SerializerOptions.RespectRequiredConstructorParameters = true;
+    });
 
 var app = builder.Build();
 
@@ -22,9 +29,16 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
+// Return error responses without a body as problem details
+app.UseStatusCodePages();
+
 app.UseHttpsRedirection();
 
-// Map application enpoints
-app.MapTransactionsEndpoints();
+// Map application endpoints
+var api = app.MapGroup("/api")
+    .AddEndpointFilter<DomainArgumentExceptionFilter>()
+    .ProducesProblem(StatusCodes.Status400BadRequest);
+
+api.MapTransactionsEndpoints();
 
 app.Run();
