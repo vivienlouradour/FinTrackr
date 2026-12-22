@@ -1,0 +1,39 @@
+# FinTrackr Backend
+
+ASP.NET Core (.NET 10) minimal API with EF Core and SQLite. See the [root AGENTS.md](../../AGENTS.md) for the project overview.
+
+## Structure
+
+| Path (from the repository root) | Role |
+| --- | --- |
+| `src/backend/FinTrackr.Domain` | Entities and business rules, no dependencies |
+| `src/backend/FinTrackr.Application` | Use cases, one folder per feature. Depends on Domain |
+| `src/backend/FinTrackr.Infrastructure` | EF Core, migrations. Implements Application interfaces |
+| `src/backend/FinTrackr.Api` | Endpoints and startup |
+| `tests/FinTrackr.Testing` | Test host and helpers |
+| `tests/FinTrackr.Tests` | Tests, one folder per feature |
+
+## Commands
+
+Run from the repository root:
+
+```shell
+dotnet run --project src/backend/FinTrackr.Api    # http://localhost:5212, Swagger UI on /swagger
+dotnet build FinTrackr.slnx                       # CI adds -warnaserror: do not introduce warnings
+dotnet test FinTrackr.slnx
+dotnet format FinTrackr.slnx
+dotnet ef migrations add <Name> --project src/backend/FinTrackr.Infrastructure --startup-project src/backend/FinTrackr.Api --output-dir Persistence/Migrations
+```
+
+Migrations are applied when the API starts. Never edit generated migration files by hand.
+
+## Conventions
+
+- **Use case**: `FinTrackr.Application/<Feature>/<UseCase>/` holds the query or command (record), its handler (`HandleAsync`) and its result or DTO. `Transactions/Gets` is the reference example.
+- **Handlers**: plain classes, no MediatR. Register them in the feature's `DependencyInjection.cs`. Access data through `IFinTrackrDbContext`, without a repository layer.
+- **Endpoints**: `FinTrackr.Api/<Feature>/<Feature>Endpoints.cs`. They only call the handler and return `TypedResults`; never expose entities.
+- **Entities**: private setters and constructor, created through a static `Create` that validates with `DomainArgumentException`. Map them in `FinTrackr.Infrastructure/Persistence/Configurations`.
+- **Money and quantities**: always `decimal`.
+- **Dates**: always UTC. Get the current time from the injected `TimeProvider`, not `DateTime.UtcNow`.
+- **Packages**: versions go in the root `Directory.Packages.props`, never in a `.csproj`.
+- **Tests**: go through the HTTP API with `FinTrackrTestHostBuilder` (in-memory SQLite). MSTest and AwesomeAssertions.

@@ -2,7 +2,7 @@
   "mcpServers": {
     "angular-cli": {
       "command": "npm",
-      "args": ["exec", "--prefix", "src/FinTrack.WebApp", "--yes", "--", "@angular/cli", "mcp"]
+      "args": ["exec", "--prefix", "src/webapp", "--yes", "--", "@angular/cli", "mcp"]
     }
   }
 }
