@@ -44,6 +44,7 @@ public class GetTransactionsTests
                 transaction.AssetId.Should().Be(dbTransaction.AssetId);
                 transaction.Type.Should().Be(dbTransaction.Type);
                 transaction.Time.Should().Be(dbTransaction.Time);
+                transaction.Time.Kind.Should().Be(DateTimeKind.Utc);
                 transaction.Quantity.Should().Be(dbTransaction.Quantity);
                 transaction.Price.Should().Be(dbTransaction.Price);
                 transaction.Fees.Should().Be(dbTransaction.Fees);

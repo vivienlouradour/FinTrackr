@@ -129,6 +129,59 @@ public class CreateTransactionTests
         await AssertInvalidCommandAsync(s_validCommand with { Time = time }, "Must be in UTC format (found 'Unspecified'). (Parameter 'time')");
     }
 
+    [TestMethod]
+    public async Task CreateTransaction_WithUndefinedType_ShouldReturnBadRequest()
+    {
+        await AssertInvalidCommandAsync(s_validCommand with { Type = (TransactionType)5 }, "Must be a defined TransactionType (found '5'). (Parameter 'type')");
+    }
+
+    [TestMethod]
+    [DataRow(0)]
+    [DataRow(-1)]
+    public async Task CreateTransaction_WithNegativeOrZeroQuantity_ShouldReturnBadRequest(int quantity)
+    {
+        await AssertInvalidCommandAsync(s_validCommand with { Quantity = quantity }, "Must be greater than zero. (Parameter 'quantity')");
+    }
+
+    [TestMethod]
+    public async Task CreateTransaction_WithNegativePrice_ShouldReturnBadRequest()
+    {
+        await AssertInvalidCommandAsync(s_validCommand with { Price = -0.01m }, "Cannot be negative. (Parameter 'price')");
+    }
+
+    [TestMethod]
+    public async Task CreateTransaction_WithNegativeFees_ShouldReturnBadRequest()
+    {
+        await AssertInvalidCommandAsync(s_validCommand with { Fees = -0.01m }, "Cannot be negative. (Parameter 'fees')");
+    }
+
+    [TestMethod]
+    public async Task CreateTransaction_WithTooLongComment_ShouldReturnBadRequest()
+    {
+        var comment = new string('a', Transaction.CommentMaxLength + 1);
+
+        await AssertInvalidCommandAsync(s_validCommand with { Comment = comment }, "Cannot exceed 1000 characters (found 1001). (Parameter 'comment')");
+    }
+
+    [TestMethod]
+    public async Task CreateTransaction_WithBoundaryValues_ShouldReturnCreatedTransaction()
+    {
+        // Arrange
+        await using var host = await BuildHostAsync();
+        var command = s_validCommand with
+        {
+            Price = 0m,
+            Fees = 0m,
+            Comment = new string('a', Transaction.CommentMaxLength),
+        };
+
+        // Act
+        var result = await host.Client.PostAsJsonAsync(Url, command);
+
+        // Assert
+        result.StatusCode.Should().Be(HttpStatusCode.Created);
+    }
+
     private static Task<FinTrackrTestHost> BuildHostAsync()
     {
         return FinTrackrTestHostBuilder

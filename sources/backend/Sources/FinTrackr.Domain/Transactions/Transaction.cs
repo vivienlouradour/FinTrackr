@@ -8,6 +8,11 @@ namespace FinTrackr.Domain.Transactions;
 /// </summary>
 public sealed class Transaction : AuditableEntity
 {
+    /// <summary>
+    /// The maximum length of the comment.
+    /// </summary>
+    public const int CommentMaxLength = 1000;
+
     private Transaction()
         : base()
     {
@@ -80,8 +85,13 @@ public sealed class Transaction : AuditableEntity
     {
         DomainArgumentException.ThrowIfNullOrDefault(accountId, nameof(accountId));
         DomainArgumentException.ThrowIfNullOrDefault(assetId, nameof(assetId));
+        DomainArgumentException.ThrowIfNotDefined(type, nameof(type));
         DomainArgumentException.ThrowIfNullOrDefault(time, nameof(time));
         DomainArgumentException.ThrowIfNotUtc(time, nameof(time));
+        DomainArgumentException.ThrowIfNegativeOrZero(quantity, nameof(quantity));
+        DomainArgumentException.ThrowIfNegative(price, nameof(price));
+        DomainArgumentException.ThrowIfNegative(fees, nameof(fees));
+        DomainArgumentException.ThrowIfLongerThan(comment, CommentMaxLength, nameof(comment));
 
         return new Transaction
         {

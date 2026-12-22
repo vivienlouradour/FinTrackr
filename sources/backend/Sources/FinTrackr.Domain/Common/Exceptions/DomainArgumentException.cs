@@ -44,4 +44,63 @@ public class DomainArgumentException : ArgumentException
             throw new DomainArgumentException($"Must be in UTC format (found '{dateTime.Kind}').", parameterName);
         }
     }
+
+    /// <summary>
+    /// Throws an exception if the value is not defined in its enumeration.
+    /// </summary>
+    /// <typeparam name="TEnum">The type of the enumeration.</typeparam>
+    /// <param name="value">The value to validate.</param>
+    /// <param name="parameterName">The name of the validated parameter.</param>
+    /// <exception cref="DomainArgumentException">Thrown when the value is not defined.</exception>
+    internal static void ThrowIfNotDefined<TEnum>(TEnum value, string parameterName)
+        where TEnum : struct, Enum
+    {
+        if (!Enum.IsDefined(value))
+        {
+            throw new DomainArgumentException($"Must be a defined {typeof(TEnum).Name} (found '{value}').", parameterName);
+        }
+    }
+
+    /// <summary>
+    /// Throws an exception if the value is negative.
+    /// </summary>
+    /// <param name="value">The value to validate.</param>
+    /// <param name="parameterName">The name of the validated parameter.</param>
+    /// <exception cref="DomainArgumentException">Thrown when the value is negative.</exception>
+    internal static void ThrowIfNegative(decimal value, string parameterName)
+    {
+        if (value < 0m)
+        {
+            throw new DomainArgumentException("Cannot be negative.", parameterName);
+        }
+    }
+
+    /// <summary>
+    /// Throws an exception if the value is negative or zero.
+    /// </summary>
+    /// <param name="value">The value to validate.</param>
+    /// <param name="parameterName">The name of the validated parameter.</param>
+    /// <exception cref="DomainArgumentException">Thrown when the value is negative or zero.</exception>
+    internal static void ThrowIfNegativeOrZero(decimal value, string parameterName)
+    {
+        if (value <= 0m)
+        {
+            throw new DomainArgumentException("Must be greater than zero.", parameterName);
+        }
+    }
+
+    /// <summary>
+    /// Throws an exception if the text exceeds a maximum length.
+    /// </summary>
+    /// <param name="value">The value to validate.</param>
+    /// <param name="maxLength">The maximum number of characters allowed.</param>
+    /// <param name="parameterName">The name of the validated parameter.</param>
+    /// <exception cref="DomainArgumentException">Thrown when the text is too long.</exception>
+    internal static void ThrowIfLongerThan(string? value, int maxLength, string parameterName)
+    {
+        if (value?.Length > maxLength)
+        {
+            throw new DomainArgumentException($"Cannot exceed {maxLength} characters (found {value.Length}).", parameterName);
+        }
+    }
 }

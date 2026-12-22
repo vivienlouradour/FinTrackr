@@ -28,6 +28,7 @@ public class GetTransactionTests
 
         var transaction = await result.Content.ReadFromJsonAsync<TransactionDto>();
         transaction.Should().Be(TransactionDto.FromModel(expected));
+        transaction.Time.Kind.Should().Be(DateTimeKind.Utc);
     }
 
     [TestMethod]

@@ -42,7 +42,7 @@ internal sealed class TransactionConfiguration : AuditableEntityConfiguration<Tr
             .IsRequired();
 
         builder.Property(x => x.Comment)
-            .HasMaxLength(1000);
+            .HasMaxLength(Transaction.CommentMaxLength);
 
         builder.Ignore(x => x.Cost);
         builder.Ignore(x => x.TotalCost);
