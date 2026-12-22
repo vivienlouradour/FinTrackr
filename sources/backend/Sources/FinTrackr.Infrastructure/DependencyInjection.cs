@@ -1,7 +1,6 @@
-﻿using FinTrackr.Application.Common.Interfaces;
+using FinTrackr.Application.Common.Interfaces;
 using FinTrackr.Infrastructure.Persistence;
 using FinTrackr.Infrastructure.Persistence.Interceptors;
-
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

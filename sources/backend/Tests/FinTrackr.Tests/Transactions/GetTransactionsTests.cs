@@ -1,6 +1,5 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Http.Json;
-
 using FinTrackr.Application.Common.Dtos;
 using FinTrackr.Application.Transactions.Gets;
 using FinTrackr.Domain.Transactions;

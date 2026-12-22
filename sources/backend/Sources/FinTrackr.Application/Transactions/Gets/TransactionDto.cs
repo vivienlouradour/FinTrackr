@@ -1,4 +1,4 @@
-﻿using FinTrackr.Domain.Transactions;
+using FinTrackr.Domain.Transactions;
 
 namespace FinTrackr.Application.Transactions.Gets;
 

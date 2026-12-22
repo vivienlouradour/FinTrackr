@@ -1,6 +1,5 @@
-﻿using FinTrackr.Application.Common.Interfaces;
+using FinTrackr.Application.Common.Interfaces;
 using FinTrackr.Domain.Transactions;
-
 using Microsoft.EntityFrameworkCore;
 
 namespace FinTrackr.Infrastructure.Persistence;
@@ -12,7 +11,7 @@ namespace FinTrackr.Infrastructure.Persistence;
 internal class FinTrackrDbContext(DbContextOptions<FinTrackrDbContext> options) : DbContext(options), IFinTrackrDbContext
 {
     /// <inheritdoc />
-    public DbSet<Transaction> Transactions => this.Set<Transaction>();
+    public DbSet<Transaction> Transactions => Set<Transaction>();
 
     /// <inheritdoc />
     protected override void OnModelCreating(ModelBuilder modelBuilder)

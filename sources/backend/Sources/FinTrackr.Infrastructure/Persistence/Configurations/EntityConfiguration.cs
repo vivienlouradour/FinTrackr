@@ -1,5 +1,4 @@
-﻿using FinTrackr.Domain.Common.Models;
-
+using FinTrackr.Domain.Common.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

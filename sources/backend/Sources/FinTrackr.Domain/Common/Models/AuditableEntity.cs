@@ -1,4 +1,4 @@
-﻿namespace FinTrackr.Domain.Common.Models;
+namespace FinTrackr.Domain.Common.Models;
 
 /// <summary>
 /// Represents an entity which can be audited, providing properties for tracking creation and update timestamps.

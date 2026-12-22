@@ -1,4 +1,4 @@
-﻿namespace FinTrackr.Domain.Common.Models;
+namespace FinTrackr.Domain.Common.Models;
 
 /// <summary>
 /// Represents a domain entity with a unique identifier and type-safe equality semantics.
@@ -10,7 +10,7 @@ public abstract class Entity
     /// <summary>
     /// Initializes a new instance of the <see cref="Entity"/> class with a new identifier.
     /// </summary>
-    protected Entity() => this.Id = Guid.CreateVersion7();
+    protected Entity() => Id = Guid.CreateVersion7();
 
     /// <summary>
     /// Gets or sets the unique identifier of the entity.
@@ -37,13 +37,13 @@ public abstract class Entity
     public override bool Equals(object? obj)
     {
         return obj is Entity entity &&
-            entity.GetType() == this.GetType() &&
-            this.Id.Equals(entity.Id);
+            entity.GetType() == GetType() &&
+            Id.Equals(entity.Id);
     }
 
     /// <inheritdoc/>
     public override int GetHashCode()
     {
-        return this.Id.GetHashCode();
+        return Id.GetHashCode();
     }
 }

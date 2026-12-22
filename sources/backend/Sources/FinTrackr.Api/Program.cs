@@ -1,7 +1,6 @@
 using FinTrackr.Api.Transactions;
 using FinTrackr.Application;
 using FinTrackr.Infrastructure;
-
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
