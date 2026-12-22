@@ -11,7 +11,7 @@ public class GetTransactionsTests
 {
     private const string Url = "/api/transactions";
 
-    private static readonly DateTime UtcNow = new(2026, 12, 21, 21, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime s_utcNow = new(2026, 12, 21, 21, 0, 0, DateTimeKind.Utc);
 
     [TestMethod]
     [DataRow(1)]
@@ -22,7 +22,7 @@ public class GetTransactionsTests
     public async Task GetTransactions_WithoutFilter_ShouldReturnAllTransactions_WithoutExceedingPageSize(int pageSize)
     {
         // Arrange
-        var dbTransactions = GenerateDbTransactions(UtcNow, 10);
+        var dbTransactions = GenerateDbTransactions(s_utcNow, 10);
         await using var host = await BuildHostAsync(dbTransactions);
 
         // Act
@@ -67,7 +67,7 @@ public class GetTransactionsTests
     public async Task GetTransactions_WithoutParameters_ShouldReturnFirstPageWithDefaultPageSize()
     {
         // Arrange
-        var dbTransactions = GenerateDbTransactions(UtcNow, 201);
+        var dbTransactions = GenerateDbTransactions(s_utcNow, 201);
         await using var host = await BuildHostAsync(dbTransactions);
 
         // Act
@@ -85,7 +85,7 @@ public class GetTransactionsTests
     public async Task GetTransactions_WithPageNumber_ShouldReturnRequestedPage(int pageNumber, int expectedCount)
     {
         // Arrange
-        var dbTransactions = GenerateDbTransactions(UtcNow, 10);
+        var dbTransactions = GenerateDbTransactions(s_utcNow, 10);
         await using var host = await BuildHostAsync(dbTransactions);
 
         // Act
@@ -102,7 +102,7 @@ public class GetTransactionsTests
     public async Task GetTransactions_WithPageNumberBelowOne_ShouldReturnFirstPage(int pageNumber)
     {
         // Arrange
-        var dbTransactions = GenerateDbTransactions(UtcNow, 10);
+        var dbTransactions = GenerateDbTransactions(s_utcNow, 10);
         await using var host = await BuildHostAsync(dbTransactions);
 
         // Act
@@ -117,9 +117,9 @@ public class GetTransactionsTests
     {
         // Arrange
         var accountId = Guid.NewGuid();
-        var older = CreateDbTransaction(UtcNow.AddDays(-3), accountId: accountId);
-        var other = CreateDbTransaction(UtcNow.AddDays(-2));
-        var newer = CreateDbTransaction(UtcNow.AddDays(-1), accountId: accountId);
+        var older = CreateDbTransaction(s_utcNow.AddDays(-3), accountId: accountId);
+        var other = CreateDbTransaction(s_utcNow.AddDays(-2));
+        var newer = CreateDbTransaction(s_utcNow.AddDays(-1), accountId: accountId);
         await using var host = await BuildHostAsync(older, other, newer);
 
         // Act
@@ -134,9 +134,9 @@ public class GetTransactionsTests
     {
         // Arrange
         var assetId = Guid.NewGuid();
-        var older = CreateDbTransaction(UtcNow.AddDays(-3), assetId: assetId);
-        var other = CreateDbTransaction(UtcNow.AddDays(-2));
-        var newer = CreateDbTransaction(UtcNow.AddDays(-1), assetId: assetId);
+        var older = CreateDbTransaction(s_utcNow.AddDays(-3), assetId: assetId);
+        var other = CreateDbTransaction(s_utcNow.AddDays(-2));
+        var newer = CreateDbTransaction(s_utcNow.AddDays(-1), assetId: assetId);
         await using var host = await BuildHostAsync(older, other, newer);
 
         // Act
@@ -150,7 +150,7 @@ public class GetTransactionsTests
     public async Task GetTransactions_WithUnknownAccountId_ShouldReturnEmptyList()
     {
         // Arrange
-        await using var host = await BuildHostAsync(GenerateDbTransactions(UtcNow, 3));
+        await using var host = await BuildHostAsync(GenerateDbTransactions(s_utcNow, 3));
 
         // Act
         var result = await host.Client.GetAsync(Url, new GetTransactionsQuery(AccountId: Guid.NewGuid()));
@@ -163,13 +163,13 @@ public class GetTransactionsTests
     public async Task GetTransactions_WithStartTime_ShouldReturnTransactionsFromStartTimeIncluded()
     {
         // Arrange
-        var before = CreateDbTransaction(UtcNow.AddSeconds(-1));
-        var exact = CreateDbTransaction(UtcNow);
-        var after = CreateDbTransaction(UtcNow.AddSeconds(1));
+        var before = CreateDbTransaction(s_utcNow.AddSeconds(-1));
+        var exact = CreateDbTransaction(s_utcNow);
+        var after = CreateDbTransaction(s_utcNow.AddSeconds(1));
         await using var host = await BuildHostAsync(before, exact, after);
 
         // Act
-        var result = await host.Client.GetAsync(Url, new GetTransactionsQuery(StartTime: UtcNow));
+        var result = await host.Client.GetAsync(Url, new GetTransactionsQuery(StartTime: s_utcNow));
 
         // Assert
         await AssertTransactionsAsync(result, 2, after, exact);
@@ -179,13 +179,13 @@ public class GetTransactionsTests
     public async Task GetTransactions_WithEndTime_ShouldReturnTransactionsUntilEndTimeIncluded()
     {
         // Arrange
-        var before = CreateDbTransaction(UtcNow.AddSeconds(-1));
-        var exact = CreateDbTransaction(UtcNow);
-        var after = CreateDbTransaction(UtcNow.AddSeconds(1));
+        var before = CreateDbTransaction(s_utcNow.AddSeconds(-1));
+        var exact = CreateDbTransaction(s_utcNow);
+        var after = CreateDbTransaction(s_utcNow.AddSeconds(1));
         await using var host = await BuildHostAsync(before, exact, after);
 
         // Act
-        var result = await host.Client.GetAsync(Url, new GetTransactionsQuery(EndTime: UtcNow));
+        var result = await host.Client.GetAsync(Url, new GetTransactionsQuery(EndTime: s_utcNow));
 
         // Assert
         await AssertTransactionsAsync(result, 2, exact, before);
@@ -197,19 +197,19 @@ public class GetTransactionsTests
         // Arrange
         var accountId = Guid.NewGuid();
         var assetId = Guid.NewGuid();
-        var startTime = UtcNow.AddDays(-10);
-        var endTime = UtcNow.AddDays(-5);
+        var startTime = s_utcNow.AddDays(-10);
+        var endTime = s_utcNow.AddDays(-5);
 
         var first = CreateDbTransaction(startTime, accountId, assetId);
-        var second = CreateDbTransaction(UtcNow.AddDays(-7), accountId, assetId);
+        var second = CreateDbTransaction(s_utcNow.AddDays(-7), accountId, assetId);
         var third = CreateDbTransaction(endTime, accountId, assetId);
 
         await using var host = await BuildHostAsync(
             first,
             second,
             third,
-            CreateDbTransaction(UtcNow.AddDays(-7), accountId: accountId),
-            CreateDbTransaction(UtcNow.AddDays(-7), assetId: assetId),
+            CreateDbTransaction(s_utcNow.AddDays(-7), accountId: accountId),
+            CreateDbTransaction(s_utcNow.AddDays(-7), assetId: assetId),
             CreateDbTransaction(startTime.AddSeconds(-1), accountId, assetId),
             CreateDbTransaction(endTime.AddSeconds(1), accountId, assetId));
 
@@ -243,7 +243,7 @@ public class GetTransactionsTests
     {
         return FinTrackrTestHostBuilder
             .Create
-            .WithTime(UtcNow)
+            .WithTime(s_utcNow)
             .WithSeedData(async db =>
             {
                 db.Transactions.AddRange(dbTransactions);
