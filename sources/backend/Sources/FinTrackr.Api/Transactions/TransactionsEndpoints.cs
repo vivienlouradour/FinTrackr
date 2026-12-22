@@ -1,5 +1,6 @@
 using FinTrackr.Application.Common.Dtos;
 using FinTrackr.Application.Transactions;
+using FinTrackr.Application.Transactions.Create;
 using FinTrackr.Application.Transactions.Get;
 using Microsoft.AspNetCore.Http.HttpResults;
 
@@ -12,6 +13,7 @@ public static class TransactionsEndpoints
 {
     private const string GetTransactionsEndpointName = "GetTransactions";
     private const string GetTransactionEndpointName = "GetTransaction";
+    private const string CreateTransactionEndpointName = "CreateTransaction";
 
     /// <summary>
     /// Maps the transactions endpoints.
@@ -30,6 +32,9 @@ public static class TransactionsEndpoints
         group.MapGet("/{id:guid}", GetTransactionAsync)
             .WithName(GetTransactionEndpointName);
 
+        group.MapPost("/", CreateTransactionAsync)
+            .WithName(CreateTransactionEndpointName);
+
         return app;
     }
 
@@ -45,5 +50,12 @@ public static class TransactionsEndpoints
         var result = await handler.HandleAsync(new GetTransactionQuery(id), cancellationToken);
 
         return result is null ? TypedResults.NotFound() : TypedResults.Ok(result);
+    }
+
+    private static async Task<CreatedAtRoute<TransactionDto>> CreateTransactionAsync(CreateTransactionCommand command, CreateTransactionHandler handler, CancellationToken cancellationToken)
+    {
+        var result = await handler.HandleAsync(command, cancellationToken);
+
+        return TypedResults.CreatedAtRoute(result, GetTransactionEndpointName, new { id = result.Id });
     }
 }

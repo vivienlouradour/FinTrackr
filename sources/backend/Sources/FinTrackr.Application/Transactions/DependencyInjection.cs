@@ -1,3 +1,4 @@
+using FinTrackr.Application.Transactions.Create;
 using FinTrackr.Application.Transactions.Get;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +19,7 @@ internal static class DependencyInjection
         // Register transaction-related services here
         services.AddScoped<GetTransactionsHandler>();
         services.AddScoped<GetTransactionHandler>();
+        services.AddScoped<CreateTransactionHandler>();
 
         return services;
     }
