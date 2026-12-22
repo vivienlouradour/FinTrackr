@@ -5,10 +5,10 @@
     <File Path="Directory.Packages.props" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/FinTrackr.Api/FinTrackr.Api.csproj" />
-    <Project Path="src/FinTrackr.Application/FinTrackr.Application.csproj" Id="5b7d1e98-7f41-4442-8fb0-3dbdf565d236" />
-    <Project Path="src/FinTrackr.Domain/FinTrackr.Domain.csproj" Id="818877c4-7073-413f-8f4a-ecee97cc388d" />
-    <Project Path="src/FinTrackr.Infrastructure/FinTrackr.Infrastructure.csproj" Id="073be161-1224-47a2-b412-2802520d8ce1" />
+    <Project Path="src/backend/FinTrackr.Api/FinTrackr.Api.csproj" />
+    <Project Path="src/backend/FinTrackr.Application/FinTrackr.Application.csproj" Id="5b7d1e98-7f41-4442-8fb0-3dbdf565d236" />
+    <Project Path="src/backend/FinTrackr.Domain/FinTrackr.Domain.csproj" Id="818877c4-7073-413f-8f4a-ecee97cc388d" />
+    <Project Path="src/backend/FinTrackr.Infrastructure/FinTrackr.Infrastructure.csproj" Id="073be161-1224-47a2-b412-2802520d8ce1" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/FinTrackr.Testing/FinTrackr.Testing.csproj" Id="1718a517-60ae-4bac-b7fe-176fe6ea5f07" />
