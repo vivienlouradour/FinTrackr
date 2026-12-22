@@ -1,5 +1,4 @@
-﻿using FinTrackr.Domain.Common.Models;
-
+using FinTrackr.Domain.Common.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
@@ -14,14 +13,14 @@ internal class AuditingInterceptor(TimeProvider timeProvider) : SaveChangesInter
     /// <inheritdoc/>
     public override ValueTask<InterceptionResult<int>> SavingChangesAsync(DbContextEventData eventData, InterceptionResult<int> result, CancellationToken cancellationToken = default)
     {
-        this.ApplyAudit(eventData.Context);
+        ApplyAudit(eventData.Context);
         return base.SavingChangesAsync(eventData, result, cancellationToken);
     }
 
     /// <inheritdoc/>
     public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
     {
-        this.ApplyAudit(eventData.Context);
+        ApplyAudit(eventData.Context);
         return base.SavingChanges(eventData, result);
     }
 

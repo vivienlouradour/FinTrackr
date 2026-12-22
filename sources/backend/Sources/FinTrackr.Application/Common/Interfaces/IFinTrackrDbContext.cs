@@ -1,5 +1,4 @@
-﻿using FinTrackr.Domain.Transactions;
-
+using FinTrackr.Domain.Transactions;
 using Microsoft.EntityFrameworkCore;
 
 namespace FinTrackr.Application.Common.Interfaces;

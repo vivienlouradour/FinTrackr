@@ -1,5 +1,4 @@
-﻿using FinTrackr.Application.Transactions.Gets;
-
+using FinTrackr.Application.Transactions.Gets;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FinTrackr.Application.Transactions;

@@ -1,4 +1,4 @@
-﻿namespace FinTrackr.Application.Common.Dtos;
+namespace FinTrackr.Application.Common.Dtos;
 
 /// <summary>
 /// Represents a query whose results are paginated.

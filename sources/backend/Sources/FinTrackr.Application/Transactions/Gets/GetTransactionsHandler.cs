@@ -1,6 +1,5 @@
-﻿using FinTrackr.Application.Common.Dtos;
+using FinTrackr.Application.Common.Dtos;
 using FinTrackr.Application.Common.Interfaces;
-
 using Microsoft.EntityFrameworkCore;
 
 namespace FinTrackr.Application.Transactions.Gets;

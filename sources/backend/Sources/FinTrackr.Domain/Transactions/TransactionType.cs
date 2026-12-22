@@ -1,4 +1,4 @@
-﻿namespace FinTrackr.Domain.Transactions;
+namespace FinTrackr.Domain.Transactions;
 
 /// <summary>
 /// Specifies the type of a transaction.
