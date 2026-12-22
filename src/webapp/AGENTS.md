@@ -1,3 +1,19 @@
+# FinTrackr WebApp
+
+Angular 22 frontend, styled with Tailwind CSS 4 and tested with Vitest. See the [root AGENTS.md](../../AGENTS.md) for the project overview.
+
+Run from this directory:
+
+```shell
+npm start                       # http://localhost:4200
+npm test -- --watch=false
+npm run format
+npm run check                   # lint, format check and production build
+```
+
+- Style with Tailwind utilities in templates; use component CSS only when they are not enough.
+- Prefix component and directive selectors with `app`.
+
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
 ## TypeScript Best Practices
