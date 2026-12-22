@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/Sources/">
+    <Project Path="Sources/FinTrackr.Api/FinTrackr.Api.csproj" />
+    <Project Path="Sources/FinTrackr.Application/FinTrackr.Application.csproj" Id="5b7d1e98-7f41-4442-8fb0-3dbdf565d236" />
+    <Project Path="Sources/FinTrackr.Domain/FinTrackr.Domain.csproj" Id="818877c4-7073-413f-8f4a-ecee97cc388d" />
+    <Project Path="Sources/FinTrackr.Infrastructure/FinTrackr.Infrastructure.csproj" Id="073be161-1224-47a2-b412-2802520d8ce1" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/FinTrackr.Testing/FinTrackr.Testing.csproj" Id="1718a517-60ae-4bac-b7fe-176fe6ea5f07" />
+    <Project Path="Tests/FinTrackr.Tests/FinTrackr.Tests.csproj" Id="6e6b55f6-761d-4efa-b577-2fd778b06d9d" />
+  </Folder>
+</Solution>

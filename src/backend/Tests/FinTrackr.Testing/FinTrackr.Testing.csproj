@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\backend\FinTrackr.Api\FinTrackr.Api.csproj" />
+    <ProjectReference Include="..\..\Sources\FinTrackr.Api\FinTrackr.Api.csproj" />
   </ItemGroup>
 
 </Project>
