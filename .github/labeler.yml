@@ -14,12 +14,15 @@
           - "sources/backend/**"
           - "!sources/backend/{Dockerfile,.dockerignore}"
 
-"area: ci-cd":
+# CI/CD, GitHub configuration and files for coding agents.
+"area: tooling":
   - changed-files:
       - any-glob-to-any-file:
-          - ".github/workflows/**"
-          - ".github/scripts/**"
-          - ".github/labeler.yml"
+          - ".github/**"
+          - ".agents/**"
+          - ".claude/**"
+          - ".mcp.json"
+          - "**/AGENTS.md"
 
 "area: infrastructure":
   - changed-files:
