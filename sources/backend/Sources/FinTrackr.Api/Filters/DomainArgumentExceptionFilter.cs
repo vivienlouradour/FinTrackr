@@ -1,6 +1,6 @@
 using FinTrackr.Domain.Common.Exceptions;
 
-namespace FinTrackr.Api.Common;
+namespace FinTrackr.Api.Filters;
 
 /// <summary>
 /// Converts domain rule violations into 400 Bad Request responses.

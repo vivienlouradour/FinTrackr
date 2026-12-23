@@ -1,6 +1,6 @@
 using FinTrackr.Application.Common.Exceptions;
 
-namespace FinTrackr.Api.Common;
+namespace FinTrackr.Api.Filters;
 
 /// <summary>
 /// Converts missing entities into 404 Not Found responses.

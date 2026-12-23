@@ -211,7 +211,7 @@ public class CreateTransactionTests
 
         // Assert
         var logs = host.Logs.GetSnapshot();
-        var log = logs.Should().ContainSingle(log => log.Category == "FinTrackr.Api.Common.DomainArgumentExceptionFilter").Subject;
+        var log = logs.Should().ContainSingle(log => log.Category == "FinTrackr.Api.Filters.DomainArgumentExceptionFilter").Subject;
         log.Level.Should().Be(LogLevel.Warning);
         log.Message.Should().Be("Request rejected by a domain rule: Must be greater than zero. (Parameter 'quantity')");
         logs.Should().NotContain(log => log.Category == typeof(CreateTransactionHandler).FullName);
