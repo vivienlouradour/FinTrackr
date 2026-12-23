@@ -57,6 +57,7 @@ app.UseHttpsRedirection();
 // Map application endpoints
 var api = app.MapGroup("/api")
     .AddEndpointFilter<DomainArgumentExceptionFilter>()
+    .AddEndpointFilter<EntityNotFoundExceptionFilter>()
     .ProducesProblem(StatusCodes.Status400BadRequest);
 
 api.MapTransactionsEndpoints();

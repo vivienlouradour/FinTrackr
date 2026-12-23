@@ -42,7 +42,7 @@ To try a change without touching the local database, set the environment variabl
 - **Relations**: the identifier plus a navigation property (`AccountId` and `Account`), with the foreign key and its delete behavior set explicitly in the EF configuration. A navigation is `null` unless it is loaded: use `Include`, or read it inside a `Select` that EF translates to SQL. `Select(x => Dto.FromModel(x))` runs in memory and does not load navigations.
 - **Deletion**: physical, no soft delete.
 - **Validation**: the entity checks its own rules; the handler checks what needs the database (existence, duplicates). No validation in endpoints and no validation package.
-- **Errors**: a handler that cannot do its work throws a typed exception from `FinTrackr.Application/Common/Exceptions` (`NotFoundException` for 404, `ConflictException` for 409). They are converted to problem details in one place in `FinTrackr.Api/Common`, like `DomainArgumentException` (400), never in each endpoint. Reading a single item may still return `null`, which the endpoint turns into a 404.
+- **Errors**: a handler that cannot do its work throws a typed exception from `FinTrackr.Application/Common/Exceptions` (`EntityNotFoundException` for 404, `ConflictException` for 409). They are converted to problem details in one place in `FinTrackr.Api/Common`, like `DomainArgumentException` (400), never in each endpoint.
 - **Enums**: exposed as text in the API, never as numbers.
 - **Money and quantities**: always `decimal`.
 - **Dates**: always UTC. Get the current time from the injected `TimeProvider`, not `DateTime.UtcNow`.
