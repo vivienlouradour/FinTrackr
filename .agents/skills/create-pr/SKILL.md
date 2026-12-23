@@ -27,7 +27,7 @@ Read the whole change, not just the last commit: `git log origin/main..origin/<b
 
 **Title**: short, in English, describing the overall change. No `[Tech]`, `[Feature]` or similar prefix: labels carry that information.
 
-**Type**: exactly one. Decide it once, here: the same choice gives the label (step 4) and the checked box in the body (step 3).
+**Type**: exactly one. It is only carried by the label (step 4): do not repeat it in the body.
 
 | Label            | Branch       | Nature of the change                                 |
 | ---------------- | ------------ | ---------------------------------------------------- |
@@ -49,8 +49,8 @@ Never set `area: *` labels: GitHub Actions derives them from the changed files (
 Start from [.github/pull_request_template.md](../../../.github/pull_request_template.md), read at the time of use. Write in English.
 
 - Keep every heading, in order, and remove the HTML comments.
-- In `Type of change`, keep the whole list and check (`[x]`) only the box of the type chosen in step 2.
-- Always fill in `Summary`. Fill in another section only if it tells the reviewer something useful; otherwise leave it empty under its heading, with no "N/A" or filler. A small PR may have only the type and a summary.
+- Never use checkboxes (`- [ ]`), in any section: GitHub counts them as tasks and shows a progress counter in the PR list.
+- Always fill in `Summary`. Fill in another section only if it tells the reviewer something useful; otherwise leave it empty under its heading, with no "N/A" or filler. A small PR may have only a summary.
 - Be as concise and technical as possible: one or two sentences for `Summary`, then short bullets. No marketing tone, and no paraphrase of the diff line by line.
 - Name what is touched: components, classes, endpoints, migrations, configuration keys, packages. Say what was added, changed or removed.
 - Use Markdown where it makes the text faster to read: `code` for identifiers and paths, **bold** for the component a bullet is about, a table to compare or list many items, a fenced block for a request or command, a Mermaid diagram for a non-trivial flow. Do not add formatting for decoration.
