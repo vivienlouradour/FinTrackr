@@ -40,6 +40,14 @@ jobs:
       - name: Check formatting and Roslyn code style
         run: dotnet format FinTrackr.slnx --verify-no-changes --no-restore
       - run: dotnet build FinTrackr.slnx --configuration Release --no-restore -warnaserror
+      # The build writes the document again. Staging it also detects a new file
+      - name: Check that the committed OpenAPI document is up to date
+        run: |
+          git add --all openapi
+          git diff --cached --exit-code -- openapi || {
+            echo "::error::Run 'dotnet build FinTrackr.slnx' in sources/backend, then 'npm run api:generate' in sources/webapp, and commit the result."
+            exit 1
+          }
       - run: dotnet test FinTrackr.slnx --configuration Release --no-build --no-restore
 
   frontend:
@@ -57,6 +65,15 @@ jobs:
           cache: npm
           cache-dependency-path: sources/webapp/package-lock.json
       - run: npm ci
+      # Staging the files also detects a new one
+      - name: Check that the committed API client is up to date
+        run: |
+          npm run api:generate
+          git add --all src/app/api/generate
+          git diff --cached --exit-code -- src/app/api/generate || {
+            echo "::error::Run 'npm run api:generate' in sources/webapp and commit the result."
+            exit 1
+          }
       - name: Lint, formatting and production build
         run: npm run check
       - run: npm test -- --watch=false

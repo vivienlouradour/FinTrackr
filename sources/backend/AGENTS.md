@@ -10,6 +10,7 @@ ASP.NET Core (.NET 10) minimal API with EF Core and SQLite. See the [root AGENTS
 | `Sources/FinTrackr.Application` | Use cases, one folder per feature. Depends on Domain |
 | `Sources/FinTrackr.Infrastructure` | EF Core, migrations. Implements Application interfaces |
 | `Sources/FinTrackr.Api` | Endpoints and startup |
+| `openapi/openapi.json` | OpenAPI document, written by each build. The webapp generates its API client from it: commit it, never edit it |
 | `Tests/FinTrackr.Testing` | Test host and helpers |
 | `Tests/FinTrackr.Tests` | Functional tests through the HTTP API, one folder per feature |
 | `Tests/FinTrackr.UnitTests` | Unit tests of specific methods, such as calculations. Create it with the first one |
@@ -36,7 +37,7 @@ To try a change without touching the local database, set the environment variabl
 
 - **Use case**: `FinTrackr.Application/<Feature>/<UseCase>/` holds the query or command (record), its handler (`HandleAsync`) and its result or DTO. `Transactions/Get` is the reference example.
 - **Handlers**: plain classes, no MediatR. Register them in the feature's `DependencyInjection.cs`. Access data through `IFinTrackrDbContext`, without a repository layer.
-- **Endpoints**: `FinTrackr.Api/<Feature>/<Feature>Endpoints.cs`. They only call the handler and return `TypedResults`; never expose entities.
+- **Endpoints**: `FinTrackr.Api/<Feature>/<Feature>Endpoints.cs`. They only call the handler and return `TypedResults`; never expose entities. Give each endpoint a name (`WithName`) and each group a single tag (`WithTags`): the webapp client takes its function and file names from them.
 - **Entities**: private setters and constructor, created through a static `Create` that validates with `DomainArgumentException`. Map them in `FinTrackr.Infrastructure/Persistence/Configurations`.
 - **Updating an entity**: one `Update` method per entity, with the same validation as `Create`. Share the checks between both instead of copying them.
 - **Relations**: the identifier plus a navigation property (`AccountId` and `Account`), with the foreign key and its delete behavior set explicitly in the EF configuration. A navigation is `null` unless it is loaded: use `Include`, or read it inside a `Select` that EF translates to SQL. `Select(x => Dto.FromModel(x))` runs in memory and does not load navigations.

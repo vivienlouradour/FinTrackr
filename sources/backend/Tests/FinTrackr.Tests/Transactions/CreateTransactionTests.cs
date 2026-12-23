@@ -161,6 +161,25 @@ public class CreateTransactionTests
     }
 
     [TestMethod]
+    [DataRow("quantity")]
+    [DataRow("price")]
+    [DataRow("fees")]
+    public async Task CreateTransaction_WithNumberAsText_ShouldReturnBadRequest(string propertyName)
+    {
+        // Arrange
+        await using var host = await BuildHostAsync();
+        var body = CreateBodyWithout();
+        body[propertyName] = "10.5";
+
+        // Act
+        var result = await host.Client.PostAsJsonAsync(Url, body);
+
+        // Assert
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.BadRequest);
+        await AssertNoTransactionAsync(host);
+    }
+
+    [TestMethod]
     public async Task CreateTransaction_WithValidCommand_ShouldReturnTypeAsText()
     {
         // Arrange
