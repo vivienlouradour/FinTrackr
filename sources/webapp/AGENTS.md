@@ -29,9 +29,11 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ### Interface
 
-- Texts are in French, written directly in the templates, with no translation system. Code, comments and test names stay in English.
-- Format numbers, amounts and dates with Angular pipes and the `fr` locale (`1 234,56`, `23/12/2026`), never by hand.
-- API error messages are in English: show a French message instead of displaying them.
+- The app is in French and English, with [Transloco](https://jsverse.gitbook.io/transloco). Never write a text directly in a template or a component: add its key to both `fr.json` and `en.json` in `src/app/shared/i18n`, grouped by feature, and show it with the `transloco` pipe. Code, comments and test names stay in English.
+- Format numbers, amounts and dates with Angular pipes, never by hand and without passing a locale: they follow the chosen language (`1 234,56` in French, `1,234.56` in English, `23/12/2026` in both).
+- Changing the language reloads the page, so texts and formats never have to change while it runs.
+- API error messages are not translated: show a message from the translation files instead of displaying them.
+- In tests, add `provideI18n('fr')` to the providers of a component that shows texts, dates or numbers.
 - Overviews such as the dashboard are airy: large figures, cards, white space. Lists such as transactions are compact tables.
 - Phone and desktop matter equally. Design both for every screen; a wide table needs a real phone layout, not only horizontal scrolling. Check at 375 px and 1280 px.
 - Support light and dark themes: follow the system setting, with a button to change it. Use the theme color tokens only, and check every screen in both.
