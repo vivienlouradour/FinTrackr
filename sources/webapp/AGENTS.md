@@ -37,6 +37,17 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Support light and dark themes: follow the system setting, with a button to change it. Use the theme color tokens only, and check every screen in both.
 - Never convey a gain or a loss by color alone: add a sign or an icon.
 
+### Visual style
+
+The look is a calm, dark-first finance dashboard. The exact colors are the tokens in `src/styles.css`.
+
+- Colors: near-black neutral background with slightly lighter cards in dark; light gray background with white cards in light. Indigo is the only accent (main action, active item, chart line). Green and red are for gains and losses.
+- Surfaces: cards with a thin border and large rounded corners, separated by space rather than heavy shadows. Any gradient stays subtle.
+- Text: one large bold figure leads an overview; labels and secondary details are small and muted.
+- Navigation: a narrow icon sidebar on desktop, a bottom bar on phone. Every icon has an accessible name.
+- Overview pages, from top to bottom: main figure with its change over the period, line chart with a period selector, key figures, then lists.
+- Line charts: one line with a light fill, discreet grid, value on hover. Join the real points with straight segments; smoothing suggests values that never existed.
+
 ## TypeScript Best Practices
 
 - Use strict type checking
