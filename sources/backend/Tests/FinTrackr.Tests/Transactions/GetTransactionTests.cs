@@ -70,7 +70,7 @@ public class GetTransactionTests
         await host.Client.GetAsync($"{Url}/{id}");
 
         // Assert
-        var log = host.Logs.GetSnapshot().Should().ContainSingle(log => log.Category == "FinTrackr.Api.Common.EntityNotFoundExceptionFilter").Subject;
+        var log = host.Logs.GetSnapshot().Should().ContainSingle(log => log.Category == "FinTrackr.Api.Filters.EntityNotFoundExceptionFilter").Subject;
         log.Level.Should().Be(LogLevel.Warning);
         log.Message.Should().Be($"Transaction {id} not found");
     }
