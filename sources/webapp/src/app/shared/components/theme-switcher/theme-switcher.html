@@ -1,0 +1,11 @@
+<button
+  hlmBtn
+  variant="outline"
+  size="icon"
+  type="button"
+  [attr.aria-label]="
+    (isDark() ? 'theme.useLight' : 'theme.useDark') | transloco
+  "
+  (click)="theme.toggle()">
+  <ng-icon [name]="isDark() ? 'lucideSun' : 'lucideMoon'" />
+</button>

@@ -1,0 +1,23 @@
+<div class="grid items-start gap-4 md:grid-cols-[14rem_minmax(0,1fr)]">
+  <nav hlmCard class="p-2" [attr.aria-label]="'settings.sections' | transloco">
+    <ul hlmSidebarMenu>
+      @for (section of sections; track section.path) {
+        <li hlmSidebarMenuItem>
+          <a
+            hlmSidebarMenuButton
+            routerLinkActive
+            #active="routerLinkActive"
+            ariaCurrentWhenActive="page"
+            [routerLink]="section.path"
+            [isActive]="active.isActive">
+            <ng-icon [name]="section.icon" />
+            <span>{{ section.title | transloco }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <div>
+    <router-outlet />
+  </div>
+</div>

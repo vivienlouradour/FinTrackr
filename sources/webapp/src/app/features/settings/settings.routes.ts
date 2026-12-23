@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { SettingsPage } from './settings-page';
+import { SettingsPage } from './settings-page/settings-page';
 import { settingsSections } from './settings-sections';
 
 export const settingsRoutes: Routes = [

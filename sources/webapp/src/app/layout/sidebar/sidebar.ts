@@ -9,7 +9,7 @@ import {
   lucideChevronRight,
 } from '@ng-icons/lucide';
 import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
-import { mainItems, navigationIcons, settingsItem } from './navigation';
+import { mainItems, navigationIcons, settingsItem } from '../navigation';
 
 /** Desktop menu, collapsed to icons by default. */
 @Component({

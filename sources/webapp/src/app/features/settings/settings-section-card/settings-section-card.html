@@ -1,0 +1,12 @@
+<section hlmCard aria-labelledby="settings-section-title">
+  <div hlmCardHeader>
+    <h2
+      hlmCardTitle
+      id="settings-section-title"
+      class="flex items-center gap-2">
+      <ng-icon class="text-lg" [name]="section.icon" />
+      {{ section.title | transloco }}
+    </h2>
+  </div>
+  <div hlmCardContent class="empty:hidden"><ng-content /></div>
+</section>

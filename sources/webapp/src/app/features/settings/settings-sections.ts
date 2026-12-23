@@ -1,6 +1,6 @@
 import { Type } from '@angular/core';
 import { lucideWallet } from '@ng-icons/lucide';
-import { AccountsSettings } from './accounts/accounts-settings';
+import { AccountsSettings } from './accounts-settings/accounts-settings';
 
 export interface SettingsSection {
   path: string;

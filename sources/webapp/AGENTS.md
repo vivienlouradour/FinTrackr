@@ -22,8 +22,8 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ### Code
 
-- One folder per feature in `src/app/feature/<feature>`, with its pages, components and services. A feature never imports from another feature.
-- Code used by several features goes in `src/app/shared`, with one folder per component in `src/app/shared/components/<component>`. App-wide technical services and configuration, set up once at startup, go in `src/app/core/<concern>`. `core` never imports from `shared` or from a feature, and `shared` never imports from a feature.
+- One folder per feature in `src/app/features/<feature>`, with its pages, components and services. A feature never imports from another feature.
+- Code used by several features goes in `src/app/shared`, with its components in `src/app/shared/components`. App-wide technical services and configuration, set up once at startup, go in `src/app/core/<concern>`. `core` never imports from `shared` or from a feature, and `shared` never imports from a feature.
 - Generate the API types from the backend OpenAPI document; never write or edit them by hand. Write the services that call the API by hand, one or more per feature. Components never use `HttpClient` directly.
 - Every page that loads data handles four states: loading, empty, error and loaded.
 - Tests: services and calculations, plus one test file per page for its main cases (data, empty, error). Also check the result in a browser before finishing.
@@ -114,7 +114,7 @@ The look is a calm, dark-first finance dashboard: a quiet background, clear card
 - Use `model()` for two-way bound properties with `[(prop)]` syntax instead of pairing `input()` with `output()`
 - Use `computed()` for derived state
 - Use `linkedSignal()` for state derived from multiple reactive sources that must stay synchronized
-- Prefer inline templates for small components
+- Give each component its own folder, named after it, with its template in a separate HTML file: `user-card/user-card.ts` and `user-card/user-card.html`, plus its test. Only a tiny component whose template is one line and will not grow, such as `App`, may keep an inline template and no folder
 - Prefer Signal Forms (`@angular/forms/signals`) for new forms. They are stable in Angular v22+ and provide signal-based state, type-safe field access, and schema-based validation
 - When not using Signal Forms, prefer Reactive forms instead of Template-driven ones
 - Do NOT use `ngClass`, use `class` bindings instead

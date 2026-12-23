@@ -7,26 +7,7 @@ import { LanguageService } from '../../../core/i18n/language.service';
 @Component({
   selector: 'app-language-switcher',
   imports: [HlmToggleGroupImports, TranslocoPipe],
-  template: `
-    <hlm-toggle-group
-      type="single"
-      variant="outline"
-      [nullable]="false"
-      [value]="current"
-      [attr.aria-label]="'language.label' | transloco"
-      (valueChange)="change($event)">
-      @for (language of languages; track language.code) {
-        <button
-          hlmToggleGroupItem
-          [value]="language.code"
-          [attr.lang]="language.code"
-          [attr.aria-label]="language.label">
-          <span class="uppercase sm:hidden">{{ language.code }}</span>
-          <span class="max-sm:hidden">{{ language.label }}</span>
-        </button>
-      }
-    </hlm-toggle-group>
-  `,
+  templateUrl: './language-switcher.html',
 })
 export class LanguageSwitcher {
   private readonly languageService = inject(LanguageService);

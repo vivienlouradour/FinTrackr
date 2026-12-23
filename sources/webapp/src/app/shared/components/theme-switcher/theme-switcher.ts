@@ -9,19 +9,7 @@ import { ThemeService } from '../../../core/theme/theme.service';
   selector: 'app-theme-switcher',
   imports: [HlmButton, NgIcon, TranslocoPipe],
   providers: [provideIcons({ lucideMoon, lucideSun })],
-  template: `
-    <button
-      hlmBtn
-      variant="outline"
-      size="icon"
-      type="button"
-      [attr.aria-label]="
-        (isDark() ? 'theme.useLight' : 'theme.useDark') | transloco
-      "
-      (click)="theme.toggle()">
-      <ng-icon [name]="isDark() ? 'lucideSun' : 'lucideMoon'" />
-    </button>
-  `,
+  templateUrl: './theme-switcher.html',
 })
 export class ThemeSwitcher {
   protected readonly theme = inject(ThemeService);
