@@ -2,7 +2,7 @@ import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { provideI18n } from '../core/i18n/i18n.providers';
+import { provideI18n } from '../../core/i18n/i18n.providers';
 import { settingsRoutes } from './settings.routes';
 
 describe('SettingsPage', () => {

@@ -22,7 +22,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ### Code
 
-- One folder per feature in `src/app/<feature>`, with its pages, components and services. A feature never imports from another feature.
+- One folder per feature in `src/app/feature/<feature>`, with its pages, components and services. A feature never imports from another feature.
 - Code used by several features goes in `src/app/shared`, with one folder per component in `src/app/shared/components/<component>`. App-wide technical services and configuration, set up once at startup, go in `src/app/core/<concern>`. `core` never imports from `shared` or from a feature, and `shared` never imports from a feature.
 - Generate the API types from the backend OpenAPI document; never write or edit them by hand. Write the services that call the API by hand, one or more per feature. Components never use `HttpClient` directly.
 - Every page that loads data handles four states: loading, empty, error and loaded.

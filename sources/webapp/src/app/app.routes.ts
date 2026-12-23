@@ -7,13 +7,13 @@ export const routes: Routes = [
     pathMatch: 'full',
     title: 'dashboard.title',
     loadComponent: () =>
-      import('./dashboard/dashboard-page').then(m => m.DashboardPage),
+      import('./feature/dashboard/dashboard-page').then(m => m.DashboardPage),
   },
   {
     path: 'settings',
     title: 'settings.title',
     loadChildren: () =>
-      import('./settings/settings.routes').then(m => m.settingsRoutes),
+      import('./feature/settings/settings.routes').then(m => m.settingsRoutes),
   },
   { path: '**', redirectTo: '' },
 ];
