@@ -109,6 +109,22 @@ namespace FinTrackr.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Transaction", (string)null);
                 });
+
+            modelBuilder.Entity("FinTrackr.Domain.Transactions.Transaction", b =>
+                {
+                    b.HasOne("FinTrackr.Domain.Accounts.Account", "Account")
+                        .WithMany("Transactions")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+                });
+
+            modelBuilder.Entity("FinTrackr.Domain.Accounts.Account", b =>
+                {
+                    b.Navigation("Transactions");
+                });
 #pragma warning restore 612, 618
         }
     }

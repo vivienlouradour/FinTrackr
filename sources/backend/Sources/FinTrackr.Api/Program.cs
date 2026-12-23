@@ -3,7 +3,6 @@ using FinTrackr.Api.Accounts;
 using FinTrackr.Api.Filters;
 using FinTrackr.Api.Transactions;
 using FinTrackr.Application;
-using FinTrackr.Domain.Accounts;
 using FinTrackr.Infrastructure;
 using Microsoft.AspNetCore.HttpLogging;
 using Scalar.AspNetCore;
@@ -30,9 +29,8 @@ builder.Services
         // Reject request bodies with missing properties instead of silently using default values
         options.SerializerOptions.RespectRequiredConstructorParameters = true;
 
-        // Expose enums as text. Transactions still expose theirs as numbers
-        options.SerializerOptions.Converters.Add(new JsonStringEnumConverter<AccountType>(allowIntegerValues: false));
-        options.SerializerOptions.Converters.Add(new JsonStringEnumConverter<Currency>(allowIntegerValues: false));
+        // Expose enums as text
+        options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
     });
 
 var app = builder.Build();

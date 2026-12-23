@@ -1,7 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using FinTrackr.Application.Transactions;
+using FinTrackr.Domain.Accounts;
 using FinTrackr.Domain.Transactions;
+using FinTrackr.Tests.Accounts;
 using FinTrackr.Tests.Helpers;
 using Microsoft.Extensions.Logging;
 
@@ -13,6 +15,8 @@ public class GetTransactionTests
     private const string Url = "/api/transactions";
 
     private static readonly DateTime s_utcNow = new(2026, 12, 21, 21, 0, 0, DateTimeKind.Utc);
+
+    private readonly Account _account = AccountTestHelper.CreateDbAccount("Main wallet");
 
     [TestMethod]
     public async Task GetTransaction_WithExistingId_ShouldReturnTransaction()
@@ -27,7 +31,7 @@ public class GetTransactionTests
         // Assert
         result.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        var transaction = await result.Content.ReadFromJsonAsync<TransactionDto>();
+        var transaction = await result.Content.ReadFromJsonAsync<TransactionDto>(ApiJsonOptions.EnumsAsText);
         transaction.Should().Be(TransactionDto.FromModel(expected));
         transaction.Time.Kind.Should().Be(DateTimeKind.Utc);
     }
@@ -75,23 +79,24 @@ public class GetTransactionTests
         log.Message.Should().Be($"Transaction {id} not found");
     }
 
-    private static Task<FinTrackrTestHost> BuildHostAsync(params Transaction[] dbTransactions)
+    private Task<FinTrackrTestHost> BuildHostAsync(params Transaction[] dbTransactions)
     {
         return FinTrackrTestHostBuilder
             .Create
             .WithTime(s_utcNow)
             .WithSeedData(async db =>
             {
+                db.Accounts.Add(_account);
                 db.Transactions.AddRange(dbTransactions);
                 await db.SaveChangesAsync(CancellationToken.None);
             })
             .BuildAsync();
     }
 
-    private static Transaction CreateDbTransaction(string comment)
+    private Transaction CreateDbTransaction(string comment)
     {
         return Transaction.Create(
-            accountId: Guid.NewGuid(),
+            accountId: _account.Id,
             assetId: Guid.NewGuid(),
             type: TransactionType.Sell,
             time: s_utcNow.AddDays(-1),

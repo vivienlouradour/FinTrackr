@@ -47,6 +47,13 @@ internal sealed class TransactionConfiguration : AuditableEntityConfiguration<Tr
         builder.Ignore(x => x.Cost);
         builder.Ignore(x => x.TotalCost);
 
+        // Relations
+        builder.HasOne(x => x.Account)
+            .WithMany(x => x.Transactions)
+            .HasForeignKey(x => x.AccountId)
+            .OnDelete(DeleteBehavior.Cascade)
+            .IsRequired();
+
         // Indexes
         builder.HasIndex(x => x.AccountId);
         builder.HasIndex(x => x.AssetId);

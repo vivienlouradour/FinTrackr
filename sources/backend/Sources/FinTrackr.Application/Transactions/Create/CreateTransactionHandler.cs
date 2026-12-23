@@ -1,5 +1,8 @@
+using FinTrackr.Application.Common.Exceptions;
 using FinTrackr.Application.Common.Interfaces;
+using FinTrackr.Domain.Accounts;
 using FinTrackr.Domain.Transactions;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace FinTrackr.Application.Transactions.Create;
@@ -17,6 +20,7 @@ public partial class CreateTransactionHandler(IFinTrackrDbContext dbContext, ILo
     /// <param name="command">The command for creating the transaction.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The created transaction.</returns>
+    /// <exception cref="EntityNotFoundException">Thrown when the account does not exist.</exception>
     public async Task<TransactionDto> HandleAsync(CreateTransactionCommand command, CancellationToken cancellationToken)
     {
         var transaction = Transaction.Create(
@@ -28,6 +32,11 @@ public partial class CreateTransactionHandler(IFinTrackrDbContext dbContext, ILo
             price: command.Price,
             fees: command.Fees,
             comment: command.Comment);
+
+        if (!await dbContext.Accounts.AnyAsync(a => a.Id == transaction.AccountId, cancellationToken))
+        {
+            throw new EntityNotFoundException(nameof(Account), transaction.AccountId);
+        }
 
         dbContext.Transactions.Add(transaction);
         await dbContext.SaveChangesAsync(cancellationToken);
