@@ -3,6 +3,9 @@
     "label": "Language"
   },
   "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
     "useLight": "Switch to light theme",
     "useDark": "Switch to dark theme"
   },
@@ -20,6 +23,9 @@
     "sections": "Settings sections",
     "accounts": {
       "title": "Accounts"
+    },
+    "appearance": {
+      "title": "Appearance"
     }
   }
 }

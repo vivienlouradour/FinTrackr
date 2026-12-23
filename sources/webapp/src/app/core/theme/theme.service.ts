@@ -10,6 +10,10 @@ import {
 
 export type Theme = 'light' | 'dark';
 
+export function isTheme(value: unknown): value is Theme {
+  return value === 'light' || value === 'dark';
+}
+
 /** Also read by the script in `index.html`, which avoids a flash on load. */
 const storageKey = 'theme';
 
@@ -33,7 +37,10 @@ export class ThemeService {
   }
 
   toggle(): void {
-    const theme = this.current() === 'dark' ? 'light' : 'dark';
+    this.choose(this.current() === 'dark' ? 'light' : 'dark');
+  }
+
+  choose(theme: Theme): void {
     this.chosenTheme.set(theme);
     saveTheme(theme);
   }
@@ -58,7 +65,7 @@ export class ThemeService {
 function readSavedTheme(): Theme | null {
   try {
     const saved = localStorage.getItem(storageKey);
-    return saved === 'light' || saved === 'dark' ? saved : null;
+    return isTheme(saved) ? saved : null;
   } catch {
     // Storage can be blocked by the browser: the app must still start.
     return null;

@@ -1,0 +1,16 @@
+<hlm-toggle-group
+  type="single"
+  variant="outline"
+  [nullable]="false"
+  [value]="current()"
+  [attr.aria-label]="'theme.label' | transloco"
+  (valueChange)="choose($event)">
+  <button hlmToggleGroupItem value="light">
+    <ng-icon name="lucideSun" />
+    {{ 'theme.light' | transloco }}
+  </button>
+  <button hlmToggleGroupItem value="dark">
+    <ng-icon name="lucideMoon" />
+    {{ 'theme.dark' | transloco }}
+  </button>
+</hlm-toggle-group>
