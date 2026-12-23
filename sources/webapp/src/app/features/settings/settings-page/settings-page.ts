@@ -4,7 +4,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { HlmCard } from '@spartan-ng/helm/card';
 import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
-import { settingsIcons, settingsSections } from '../settings-sections';
+import { settingsIcons, settingsSections } from '../sections/settings-sections';
 
 @Component({
   selector: 'app-settings-page',

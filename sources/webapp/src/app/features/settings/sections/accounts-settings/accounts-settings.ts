@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { SettingsSectionCard } from '../settings-section-card/settings-section-card';
+import { SettingsSectionCard } from '../../components/settings-section-card/settings-section-card';
 
 @Component({
   selector: 'app-accounts-settings',

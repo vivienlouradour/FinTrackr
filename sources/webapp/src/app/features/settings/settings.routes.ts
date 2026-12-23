@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { SettingsPage } from './settings-page/settings-page';
-import { settingsSections } from './settings-sections';
+import { settingsSections } from './sections/settings-sections';
 
 export const settingsRoutes: Routes = [
   {
@@ -10,7 +10,7 @@ export const settingsRoutes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: settingsSections[0].path },
       ...settingsSections.map(section => ({
         path: section.path,
-        component: section.component,
+        loadComponent: section.loadComponent,
         data: { section },
       })),
     ],

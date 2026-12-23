@@ -1,14 +1,13 @@
 import { Type } from '@angular/core';
 import { lucideWallet } from '@ng-icons/lucide';
-import { AccountsSettings } from './accounts-settings/accounts-settings';
 
 export interface SettingsSection {
   path: string;
   /** Translation key. */
   title: string;
   icon: keyof typeof settingsIcons;
-  /** Shows its settings inside `app-settings-section-card`. */
-  component: Type<unknown>;
+  /** Loads the component that shows its settings inside `app-settings-section-card`. */
+  loadComponent: () => Promise<Type<unknown>>;
 }
 
 export const settingsIcons = { lucideWallet };
@@ -19,6 +18,9 @@ export const settingsSections: SettingsSection[] = [
     path: 'accounts',
     title: 'settings.accounts.title',
     icon: 'lucideWallet',
-    component: AccountsSettings,
+    loadComponent: () =>
+      import('./accounts-settings/accounts-settings').then(
+        m => m.AccountsSettings
+      ),
   },
 ];
