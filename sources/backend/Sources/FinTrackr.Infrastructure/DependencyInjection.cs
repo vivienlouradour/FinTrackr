@@ -6,13 +6,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 namespace FinTrackr.Infrastructure;
 
 /// <summary>
 /// Provides dependency injection extensions for the infrastructure services.
 /// </summary>
-public static class DependencyInjection
+public static partial class DependencyInjection
 {
     /// <summary>
     /// Registers the infracstructure services with the specified service collection.
@@ -60,6 +61,10 @@ public static class DependencyInjection
         await using var scope = host.Services.CreateAsyncScope();
         var context = scope.ServiceProvider.GetRequiredService<FinTrackrDbContext>();
 
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<FinTrackrDbContext>>();
+
+        LogMigratingDatabase(logger, context.Database.GetDbConnection().DataSource);
+
         await context.Database.MigrateAsync(cancellationToken);
     }
 
@@ -73,4 +78,7 @@ public static class DependencyInjection
 
         return connectionString.ToString();
     }
+
+    [LoggerMessage(LogLevel.Information, "Migrating database {DatabasePath}")]
+    private static partial void LogMigratingDatabase(ILogger logger, string databasePath);
 }

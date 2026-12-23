@@ -1,5 +1,6 @@
 using FinTrackr.Application.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace FinTrackr.Application.Transactions.Get;
 
@@ -7,7 +8,8 @@ namespace FinTrackr.Application.Transactions.Get;
 /// Handles queries for retrieving a single transaction.
 /// </summary>
 /// <param name="dbContext">The database context used to query transactions.</param>
-public class GetTransactionHandler(IFinTrackrDbContext dbContext)
+/// <param name="logger">The logger used to report the outcome.</param>
+public partial class GetTransactionHandler(IFinTrackrDbContext dbContext, ILogger<GetTransactionHandler> logger)
 {
     /// <summary>
     /// Handles the get transaction query.
@@ -21,6 +23,15 @@ public class GetTransactionHandler(IFinTrackrDbContext dbContext)
             .AsNoTracking()
             .FirstOrDefaultAsync(t => t.Id == query.Id, cancellationToken);
 
-        return transaction is null ? null : TransactionDto.FromModel(transaction);
+        if (transaction is null)
+        {
+            LogTransactionNotFound(query.Id);
+            return null;
+        }
+
+        return TransactionDto.FromModel(transaction);
     }
+
+    [LoggerMessage(LogLevel.Warning, "Transaction {TransactionId} not found")]
+    private partial void LogTransactionNotFound(Guid transactionId);
 }

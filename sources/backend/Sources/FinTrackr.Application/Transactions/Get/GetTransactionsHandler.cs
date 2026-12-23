@@ -1,6 +1,7 @@
 using FinTrackr.Application.Common.Dtos;
 using FinTrackr.Application.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace FinTrackr.Application.Transactions.Get;
 
@@ -8,7 +9,8 @@ namespace FinTrackr.Application.Transactions.Get;
 /// Handles queries for retrieving paginated transaction records.
 /// </summary>
 /// <param name="dbContext">The database context used to query transactions.</param>
-public class GetTransactionsHandler(IFinTrackrDbContext dbContext)
+/// <param name="logger">The logger used to report the outcome.</param>
+public partial class GetTransactionsHandler(IFinTrackrDbContext dbContext, ILogger<GetTransactionsHandler> logger)
 {
     /// <summary>
     /// Handles the get transactions query.
@@ -52,6 +54,11 @@ public class GetTransactionsHandler(IFinTrackrDbContext dbContext)
             .Select(transaction => TransactionDto.FromModel(transaction))
             .ToArrayAsync(cancellationToken);
 
+        LogTransactionsRetrieved(results.Length, totalCount);
+
         return new PagedList<TransactionDto>(results, totalCount);
     }
+
+    [LoggerMessage(LogLevel.Debug, "Retrieved {Count} of {TotalCount} transactions")]
+    private partial void LogTransactionsRetrieved(int count, int totalCount);
 }

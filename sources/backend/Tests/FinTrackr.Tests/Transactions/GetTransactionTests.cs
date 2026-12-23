@@ -1,8 +1,10 @@
 using System.Net;
 using System.Net.Http.Json;
 using FinTrackr.Application.Transactions;
+using FinTrackr.Application.Transactions.Get;
 using FinTrackr.Domain.Transactions;
 using FinTrackr.Tests.Helpers;
+using Microsoft.Extensions.Logging;
 
 namespace FinTrackr.Tests.Transactions;
 
@@ -55,6 +57,22 @@ public class GetTransactionTests
 
         // Assert
         await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.NotFound);
+    }
+
+    [TestMethod]
+    public async Task GetTransaction_WithUnknownId_ShouldLogWarning()
+    {
+        // Arrange
+        await using var host = await BuildHostAsync();
+        var id = Guid.NewGuid();
+
+        // Act
+        await host.Client.GetAsync($"{Url}/{id}");
+
+        // Assert
+        var log = host.Logs.GetSnapshot().Should().ContainSingle(log => log.Category == typeof(GetTransactionHandler).FullName).Subject;
+        log.Level.Should().Be(LogLevel.Warning);
+        log.Message.Should().Be($"Transaction {id} not found");
     }
 
     private static Task<FinTrackrTestHost> BuildHostAsync(params Transaction[] dbTransactions)

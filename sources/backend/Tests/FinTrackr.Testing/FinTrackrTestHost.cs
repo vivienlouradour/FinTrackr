@@ -1,3 +1,6 @@
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Testing;
+
 namespace FinTrackr.Testing;
 
 /// <summary>
@@ -22,6 +25,11 @@ public sealed class FinTrackrTestHost : IAsyncDisposable
     /// Gets the HTTP client connected to the API.
     /// </summary>
     public HttpClient Client { get; }
+
+    /// <summary>
+    /// Gets the logs written by the API since it started.
+    /// </summary>
+    public FakeLogCollector Logs => _apiFactory.Services.GetFakeLogCollector();
 
     /// <inheritdoc/>
     public async ValueTask DisposeAsync()

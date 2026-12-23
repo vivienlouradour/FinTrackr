@@ -7,6 +7,7 @@ using FinTrackr.Application.Transactions;
 using FinTrackr.Application.Transactions.Create;
 using FinTrackr.Domain.Transactions;
 using FinTrackr.Tests.Helpers;
+using Microsoft.Extensions.Logging;
 
 namespace FinTrackr.Tests.Transactions;
 
@@ -180,6 +181,40 @@ public class CreateTransactionTests
 
         // Assert
         result.StatusCode.Should().Be(HttpStatusCode.Created);
+    }
+
+    [TestMethod]
+    public async Task CreateTransaction_WithValidCommand_ShouldLogCreationWithoutFinancialData()
+    {
+        // Arrange
+        await using var host = await BuildHostAsync();
+
+        // Act
+        var result = await host.Client.PostAsJsonAsync(Url, s_validCommand);
+
+        // Assert
+        var transaction = await ReadTransactionAsync(result);
+        var log = host.Logs.GetSnapshot().Should().ContainSingle(log => log.Category == typeof(CreateTransactionHandler).FullName).Subject;
+        log.Level.Should().Be(LogLevel.Information);
+        log.Message.Should().Be($"Transaction {transaction.Id} created for account {s_validCommand.AccountId}");
+        host.Logs.GetSnapshot().Should().NotContain(log => log.Message.Contains(s_validCommand.Comment!));
+    }
+
+    [TestMethod]
+    public async Task CreateTransaction_WithInvalidCommand_ShouldLogRejectionAsWarning()
+    {
+        // Arrange
+        await using var host = await BuildHostAsync();
+
+        // Act
+        await host.Client.PostAsJsonAsync(Url, s_validCommand with { Quantity = -1 });
+
+        // Assert
+        var logs = host.Logs.GetSnapshot();
+        var log = logs.Should().ContainSingle(log => log.Category == "FinTrackr.Api.Common.DomainArgumentExceptionFilter").Subject;
+        log.Level.Should().Be(LogLevel.Warning);
+        log.Message.Should().Be("Request rejected by a domain rule: Must be greater than zero. (Parameter 'quantity')");
+        logs.Should().NotContain(log => log.Category == typeof(CreateTransactionHandler).FullName);
     }
 
     private static Task<FinTrackrTestHost> BuildHostAsync()

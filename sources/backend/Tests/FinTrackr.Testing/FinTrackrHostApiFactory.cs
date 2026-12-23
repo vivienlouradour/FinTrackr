@@ -44,6 +44,9 @@ public class FinTrackrHostApiFactory : WebApplicationFactory<Program>
 
         builder.ConfigureTestServices(services =>
         {
+            // Collect logs so that tests can check them
+            services.AddFakeLogging();
+
             // Replace the existing DbContext with a new one that uses the in-memory SQLite connection
             services.RemoveAll<FinTrackrDbContext>();
             services.RemoveAll<DbContextOptions<FinTrackrDbContext>>();
