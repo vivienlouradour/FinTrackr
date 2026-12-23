@@ -37,7 +37,7 @@ public class DomainArgumentException : ArgumentException
     /// <param name="value">The value to validate.</param>
     /// <param name="parameterName">The name of the validated parameter.</param>
     /// <exception cref="DomainArgumentException">Thrown when the text is null or blank.</exception>
-    internal static void ThrowIfBlank(string? value, string parameterName)
+    internal static new void ThrowIfNullOrWhiteSpace(string? value, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(value))
         {

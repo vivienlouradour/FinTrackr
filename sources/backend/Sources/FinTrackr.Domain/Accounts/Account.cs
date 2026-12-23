@@ -70,7 +70,7 @@ public sealed class Account : AuditableEntity
     /// <exception cref="DomainArgumentException">Thrown when validation fails.</exception>
     public void Update(string name, AccountType type, Currency currency, string? description)
     {
-        DomainArgumentException.ThrowIfBlank(name, nameof(name));
+        DomainArgumentException.ThrowIfNullOrWhiteSpace(name, nameof(name));
 
         name = name.Trim();
         description = string.IsNullOrWhiteSpace(description) ? null : description;
