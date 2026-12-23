@@ -14,4 +14,5 @@ Read the matching instructions before working in a folder. Each side is self-con
 ## Common rules
 
 - Before finishing, build, format and test the side you changed.
+- After changing an endpoint, a request or a response, build the backend, then run `npm run api:generate` in `sources/webapp`. Commit the OpenAPI document and the API client with the change: the CI fails if they are outdated.
 - Keep the `major.minor` version identical in `sources/backend/Directory.Build.props` and `sources/webapp/package.json`.

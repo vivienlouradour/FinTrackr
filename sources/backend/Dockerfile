@@ -4,7 +4,8 @@ WORKDIR /app
 COPY Directory.Build.props Directory.Packages.props ./
 COPY Sources/ Sources/
 RUN dotnet restore Sources/FinTrackr.Api/FinTrackr.Api.csproj
-RUN dotnet publish Sources/FinTrackr.Api/FinTrackr.Api.csproj -c Release -o out --no-restore
+# The OpenAPI document is only used in the repository, to generate the API client of the webapp
+RUN dotnet publish Sources/FinTrackr.Api/FinTrackr.Api.csproj -c Release -o out --no-restore -p:OpenApiGenerateDocumentsOnBuild=false
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:10.0

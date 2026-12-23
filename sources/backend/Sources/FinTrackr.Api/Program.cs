@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.Json.Serialization;
 using FinTrackr.Api.Accounts;
 using FinTrackr.Api.Filters;
@@ -29,13 +30,20 @@ builder.Services
         // Reject request bodies with missing properties instead of silently using default values
         options.SerializerOptions.RespectRequiredConstructorParameters = true;
 
+        // Accept numbers only as JSON numbers: otherwise the OpenAPI document describes them as "number or text"
+        options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+
         // Expose enums as text
         options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
     });
 
 var app = builder.Build();
 
-await app.MigrateDatabaseAsync();
+// The build runs this file to generate the OpenAPI document: do not touch the database then
+if (Assembly.GetEntryAssembly()?.GetName().Name != "GetDocument.Insider")
+{
+    await app.MigrateDatabaseAsync();
+}
 
 // Configure the HTTP request pipeline.
 // Keep HTTP logging first, to log the final status code
