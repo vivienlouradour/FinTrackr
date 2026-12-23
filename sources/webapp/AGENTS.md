@@ -18,6 +18,25 @@ npm run check                   # lint, format check and production build
 
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
+## Project Rules
+
+### Code
+
+- One folder per feature in `src/app/<feature>`, with its pages, components and services. Code used by several features goes in `src/app/shared`. A feature never imports from another feature.
+- Generate the API types from the backend OpenAPI document; never write or edit them by hand. Write the services that call the API by hand, one or more per feature. Components never use `HttpClient` directly.
+- Every page that loads data handles four states: loading, empty, error and loaded.
+- Tests: services and calculations, plus one test file per page for its main cases (data, empty, error). Also check the result in a browser before finishing.
+
+### Interface
+
+- Texts are in French, written directly in the templates, with no translation system. Code, comments and test names stay in English.
+- Format numbers, amounts and dates with Angular pipes and the `fr` locale (`1 234,56`, `23/12/2026`), never by hand.
+- API error messages are in English: show a French message instead of displaying them.
+- Overviews such as the dashboard are airy: large figures, cards, white space. Lists such as transactions are compact tables.
+- Phone and desktop matter equally. Design both for every screen; a wide table needs a real phone layout, not only horizontal scrolling. Check at 375 px and 1280 px.
+- Support light and dark themes: follow the system setting, with a button to change it. Use the theme color tokens only, and check every screen in both.
+- Never convey a gain or a loss by color alone: add a sign or an icon.
+
 ## TypeScript Best Practices
 
 - Use strict type checking
