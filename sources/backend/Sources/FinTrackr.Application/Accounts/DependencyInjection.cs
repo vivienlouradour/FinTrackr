@@ -1,6 +1,7 @@
 using FinTrackr.Application.Accounts.Create;
 using FinTrackr.Application.Accounts.Delete;
 using FinTrackr.Application.Accounts.Get;
+using FinTrackr.Application.Accounts.GetSummaries;
 using FinTrackr.Application.Accounts.Update;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -19,6 +20,7 @@ internal static class DependencyInjection
     public static IServiceCollection AddAccounts(this IServiceCollection services)
     {
         services.AddScoped<GetAccountsHandler>();
+        services.AddScoped<GetAccountSummariesHandler>();
         services.AddScoped<CreateAccountHandler>();
         services.AddScoped<UpdateAccountHandler>();
         services.AddScoped<DeleteAccountHandler>();

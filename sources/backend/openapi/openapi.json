@@ -86,6 +86,39 @@
         }
       }
     },
+    "/api/accounts/summaries": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "operationId": "GetAccountSummaries",
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccountSummaryDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/accounts/{id}": {
       "put": {
         "tags": [
@@ -436,6 +469,44 @@
           }
         },
         "description": "Represents an account returned to API clients."
+      },
+      "AccountSummaryDataDto": {
+        "required": [
+          "transactionCount",
+          "assetCount"
+        ],
+        "type": "object",
+        "properties": {
+          "transactionCount": {
+            "type": "integer",
+            "description": "The total number of transactions of the account.",
+            "format": "int32"
+          },
+          "assetCount": {
+            "type": "integer",
+            "description": "The number of distinct assets among the transactions of the account.",
+            "format": "int32"
+          }
+        },
+        "description": "Represents the summary of the data of an account."
+      },
+      "AccountSummaryDto": {
+        "required": [
+          "account",
+          "summary"
+        ],
+        "type": "object",
+        "properties": {
+          "account": {
+            "description": "The account.",
+            "$ref": "#/components/schemas/AccountDto"
+          },
+          "summary": {
+            "description": "The summary of the data of the account.",
+            "$ref": "#/components/schemas/AccountSummaryDataDto"
+          }
+        },
+        "description": "Represents an account and the summary of its data returned to API clients."
       },
       "AccountType": {
         "enum": [
