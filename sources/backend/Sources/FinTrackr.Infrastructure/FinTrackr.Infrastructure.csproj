@@ -28,6 +28,7 @@
 
 <ItemGroup>
 	<InternalsVisibleTo Include="FinTrackr.Testing" />
+	<InternalsVisibleTo Include="FinTrackr.UnitTests" />
 </ItemGroup>
 
 </Project>
