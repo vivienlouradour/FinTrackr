@@ -1,3 +1,21 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+/** Each `title` is a translation key: see `PageTitleStrategy`. */
+export const routes: Routes = [
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'dashboard.title',
+    loadComponent: () =>
+      import('./features/dashboard/dashboard-page/dashboard-page').then(
+        m => m.DashboardPage
+      ),
+  },
+  {
+    path: 'settings',
+    title: 'settings.title',
+    loadChildren: () =>
+      import('./features/settings/settings.routes').then(m => m.settingsRoutes),
+  },
+  { path: '**', redirectTo: '' },
+];

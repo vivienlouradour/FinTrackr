@@ -1,5 +1,25 @@
 {
   "language": {
     "label": "Language"
+  },
+  "theme": {
+    "useLight": "Switch to light theme",
+    "useDark": "Switch to dark theme"
+  },
+  "layout": {
+    "navigation": "Main navigation",
+    "menu": "Menu",
+    "expand": "Expand",
+    "collapse": "Collapse"
+  },
+  "dashboard": {
+    "title": "Dashboard"
+  },
+  "settings": {
+    "title": "Settings",
+    "sections": "Settings sections",
+    "accounts": {
+      "title": "Accounts"
+    }
   }
 }

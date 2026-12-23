@@ -1,0 +1,69 @@
+<hlm-sidebar collapsible="icon">
+  <nav
+    class="flex h-full flex-col"
+    [attr.aria-label]="'layout.navigation' | transloco">
+    <div hlmSidebarHeader>
+      <div class="flex h-10 items-center gap-3 overflow-hidden">
+        <span
+          class="bg-primary text-primary-foreground flex size-10 shrink-0 items-center justify-center rounded-md text-xl">
+          <ng-icon name="lucideChartCandlestick" />
+        </span>
+        <span
+          class="text-foreground text-lg font-bold transition-opacity group-data-[collapsible=icon]:opacity-0">
+          FinTrackr
+        </span>
+      </div>
+    </div>
+
+    <div hlmSidebarContent>
+      <div hlmSidebarGroup>
+        <div hlmSidebarGroupLabel>{{ 'layout.menu' | transloco }}</div>
+        <ul hlmSidebarMenu>
+          @for (item of mainItems; track item.path) {
+            <ng-container
+              [ngTemplateOutlet]="link"
+              [ngTemplateOutletContext]="{ $implicit: item }" />
+          }
+        </ul>
+      </div>
+    </div>
+
+    <hlm-sidebar-separator />
+
+    <div hlmSidebarFooter>
+      <ul hlmSidebarMenu>
+        <li hlmSidebarMenuItem>
+          <button
+            hlmSidebarMenuButton
+            type="button"
+            [tooltip]="toggleLabel() | transloco"
+            (click)="sidebar.toggleSidebar()">
+            <ng-icon
+              [name]="isOpen() ? 'lucideChevronLeft' : 'lucideChevronRight'" />
+            <span>{{ toggleLabel() | transloco }}</span>
+          </button>
+        </li>
+        <ng-container
+          [ngTemplateOutlet]="link"
+          [ngTemplateOutletContext]="{ $implicit: settingsItem }" />
+      </ul>
+    </div>
+  </nav>
+</hlm-sidebar>
+
+<ng-template #link let-item>
+  <li hlmSidebarMenuItem>
+    <a
+      hlmSidebarMenuButton
+      routerLinkActive
+      #active="routerLinkActive"
+      ariaCurrentWhenActive="page"
+      [routerLink]="item.path"
+      [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      [isActive]="active.isActive"
+      [tooltip]="item.label | transloco">
+      <ng-icon [name]="item.icon" />
+      <span>{{ item.label | transloco }}</span>
+    </a>
+  </li>
+</ng-template>
