@@ -34,6 +34,7 @@ import type {
 
 import type {
   AccountDto,
+  AccountSummaryDto,
   CreateAccountCommand,
   UpdateAccountRequest
 } from './api.schemas';
@@ -119,6 +120,12 @@ export function getAccountsResource(options: OrvalHttpResourceOptions<AccountDto
 export function getAccountsResource(options?: OrvalHttpResourceOptions<AccountDto[], unknown>): HttpResourceRef<AccountDto[] | undefined>;
 export function getAccountsResource(options?: OrvalHttpResourceOptions<AccountDto[], unknown>): HttpResourceRef<AccountDto[] | undefined> {
   return httpResource<AccountDto[]>(() => applyOrvalRequestExtension(`/api/accounts`, options), options);
+}
+
+export function getAccountSummariesResource(options: OrvalHttpResourceOptions<AccountSummaryDto[], unknown> & { defaultValue: NoInfer<AccountSummaryDto[]> }): HttpResourceRef<AccountSummaryDto[]>;
+export function getAccountSummariesResource(options?: OrvalHttpResourceOptions<AccountSummaryDto[], unknown>): HttpResourceRef<AccountSummaryDto[] | undefined>;
+export function getAccountSummariesResource(options?: OrvalHttpResourceOptions<AccountSummaryDto[], unknown>): HttpResourceRef<AccountSummaryDto[] | undefined> {
+  return httpResource<AccountSummaryDto[]>(() => applyOrvalRequestExtension(`/api/accounts/summaries`, options), options);
 }
 
 
@@ -275,6 +282,8 @@ export class AccountsService {
 };
 
 export type GetAccountsResourceResult = NonNullable<AccountDto[]>
+export type GetAccountSummariesResourceResult = NonNullable<AccountSummaryDto[]>
+
 
 
 

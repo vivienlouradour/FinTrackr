@@ -2,6 +2,7 @@ using FinTrackr.Application.Accounts;
 using FinTrackr.Application.Accounts.Create;
 using FinTrackr.Application.Accounts.Delete;
 using FinTrackr.Application.Accounts.Get;
+using FinTrackr.Application.Accounts.GetSummaries;
 using FinTrackr.Application.Accounts.Update;
 using Microsoft.AspNetCore.Http.HttpResults;
 
@@ -13,6 +14,7 @@ namespace FinTrackr.Api.Accounts;
 public static class AccountsEndpoints
 {
     private const string GetAccountsEndpointName = "GetAccounts";
+    private const string GetAccountSummariesEndpointName = "GetAccountSummaries";
     private const string CreateAccountEndpointName = "CreateAccount";
     private const string UpdateAccountEndpointName = "UpdateAccount";
     private const string DeleteAccountEndpointName = "DeleteAccount";
@@ -29,6 +31,9 @@ public static class AccountsEndpoints
 
         group.MapGet("/", GetAccountsAsync)
             .WithName(GetAccountsEndpointName);
+
+        group.MapGet("/summaries", GetAccountSummariesAsync)
+            .WithName(GetAccountSummariesEndpointName);
 
         group.MapPost("/", CreateAccountAsync)
             .WithName(CreateAccountEndpointName)
@@ -47,6 +52,13 @@ public static class AccountsEndpoints
     }
 
     private static async Task<Ok<IReadOnlyList<AccountDto>>> GetAccountsAsync(GetAccountsHandler handler, CancellationToken cancellationToken)
+    {
+        var result = await handler.HandleAsync(cancellationToken);
+
+        return TypedResults.Ok(result);
+    }
+
+    private static async Task<Ok<IReadOnlyList<AccountSummaryDto>>> GetAccountSummariesAsync(GetAccountSummariesHandler handler, CancellationToken cancellationToken)
     {
         var result = await handler.HandleAsync(cancellationToken);
 

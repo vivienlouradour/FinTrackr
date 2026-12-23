@@ -44,6 +44,26 @@ export interface AccountDto {
 }
 
 /**
+ * Represents the summary of the data of an account.
+ */
+export interface AccountSummaryDataDto {
+  /** The total number of transactions of the account. */
+  transactionCount: number;
+  /** The number of distinct assets among the transactions of the account. */
+  assetCount: number;
+}
+
+/**
+ * Represents an account and the summary of its data returned to API clients.
+ */
+export interface AccountSummaryDto {
+  /** The account. */
+  account: AccountDto;
+  /** The summary of the data of the account. */
+  summary: AccountSummaryDataDto;
+}
+
+/**
  * Represents a command for creating an account.
  */
 export interface CreateAccountCommand {
