@@ -19,8 +19,10 @@ import { LanguageService } from '../../../core/i18n/language.service';
         <button
           hlmToggleGroupItem
           [value]="language.code"
-          [attr.lang]="language.code">
-          {{ language.label }}
+          [attr.lang]="language.code"
+          [attr.aria-label]="language.label">
+          <span class="uppercase sm:hidden">{{ language.code }}</span>
+          <span class="max-sm:hidden">{{ language.label }}</span>
         </button>
       }
     </hlm-toggle-group>

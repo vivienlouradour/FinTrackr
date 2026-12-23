@@ -1,13 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { LanguageSwitcher } from './shared/components/language-switcher/language-switcher';
+import { Component } from '@angular/core';
+import { Layout } from './layout/layout';
 
 @Component({
-  imports: [LanguageSwitcher, RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  imports: [Layout],
+  template: '<app-layout />',
 })
-export class App {
-  protected readonly title = signal('fintrackr');
-}
+export class App {}

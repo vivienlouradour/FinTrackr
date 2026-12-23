@@ -23,6 +23,8 @@
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@jsverse/transloco": "^8.4.1",
+    "@ng-icons/core": "^33.4.0",
+    "@ng-icons/lucide": "^33.4.0",
     "@spartan-ng/brain": "^1.11.3",
     "@tailwindcss/postcss": "^4.3.5",
     "class-variance-authority": "^0.7.0",

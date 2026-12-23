@@ -1,5 +1,25 @@
 {
   "language": {
     "label": "Langue"
+  },
+  "theme": {
+    "useLight": "Passer au thème clair",
+    "useDark": "Passer au thème sombre"
+  },
+  "layout": {
+    "navigation": "Navigation principale",
+    "menu": "Menu",
+    "expand": "Déplier",
+    "collapse": "Replier"
+  },
+  "dashboard": {
+    "title": "Tableau de bord"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "sections": "Groupes de paramètres",
+    "accounts": {
+      "title": "Comptes"
+    }
   }
 }
