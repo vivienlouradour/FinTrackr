@@ -3,9 +3,11 @@
 
 "area: frontend":
   - changed-files:
-      # One changed file must match every glob: webapp files, except the infrastructure ones.
+      # One changed file must match every glob: webapp files, except the infrastructure ones
+      # and the generated API client, which also changes in backend pull requests.
       - all-globs-to-any-file:
           - "sources/webapp/**"
+          - "!sources/webapp/src/app/api/generate/**"
           - "!sources/webapp/{Dockerfile,.dockerignore,nginx.conf}"
 
 "area: backend":
