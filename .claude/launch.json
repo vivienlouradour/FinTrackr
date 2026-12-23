@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "sources/backend/Sources/FinTrackr.Api", "--launch-profile", "http"],
+      "port": 5212
+    },
+    {
+      "name": "webapp",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "sources/webapp", "start"],
+      "port": 4200
+    }
+  ]
+}

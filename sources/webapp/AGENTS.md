@@ -13,6 +13,8 @@ npm run check                   # lint, format check and production build
 
 - Style with Tailwind utilities in templates; use component CSS only when they are not enough.
 - Prefix component and directive selectors with `app`.
+- Build UI with [spartan/ui](https://www.spartan.ng): follow the `spartan` skill (`.agents/skills/spartan`) and check component APIs with the `spartan-ui` MCP server. Add a component with `npx ng g @spartan-ng/cli:ui --name=<component>`; it is copied to `libs/ui`.
+- Call the API with relative URLs (`/api/...`). `npm start` proxies them to the backend on `http://localhost:5212`, which must be running.
 
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
