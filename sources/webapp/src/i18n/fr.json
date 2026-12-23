@@ -3,6 +3,9 @@
     "label": "Langue"
   },
   "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
     "useLight": "Passer au thème clair",
     "useDark": "Passer au thème sombre"
   },
@@ -20,6 +23,9 @@
     "sections": "Groupes de paramètres",
     "accounts": {
       "title": "Comptes"
+    },
+    "appearance": {
+      "title": "Apparence"
     }
   }
 }

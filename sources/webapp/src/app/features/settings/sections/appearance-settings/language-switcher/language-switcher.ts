@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
-import { isLanguage, languages } from '../../../core/i18n/language';
-import { LanguageService } from '../../../core/i18n/language.service';
+import { isLanguage, languages } from '../../../../../core/i18n/language';
+import { LanguageService } from '../../../../../core/i18n/language.service';
 
 @Component({
   selector: 'app-language-switcher',

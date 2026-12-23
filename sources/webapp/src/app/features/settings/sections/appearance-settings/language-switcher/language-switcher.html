@@ -9,10 +9,8 @@
     <button
       hlmToggleGroupItem
       [value]="language.code"
-      [attr.lang]="language.code"
-      [attr.aria-label]="language.label">
-      <span class="uppercase sm:hidden">{{ language.code }}</span>
-      <span class="max-sm:hidden">{{ language.label }}</span>
+      [attr.lang]="language.code">
+      {{ language.label }}
     </button>
   }
 </hlm-toggle-group>
