@@ -1,3 +1,4 @@
+using FinTrackr.Domain.Accounts;
 using FinTrackr.Domain.Transactions;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,11 @@ namespace FinTrackr.Application.Common.Interfaces;
 /// </summary>
 public interface IFinTrackrDbContext
 {
+    /// <summary>
+    /// Gets the collection of accounts.
+    /// </summary>
+    DbSet<Account> Accounts { get; }
+
     /// <summary>
     /// Gets the collection of transactions.
     /// </summary>

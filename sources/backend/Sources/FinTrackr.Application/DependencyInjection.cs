@@ -1,3 +1,4 @@
+using FinTrackr.Application.Accounts;
 using FinTrackr.Application.Transactions;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +16,9 @@ public static class DependencyInjection
     /// <returns>The same service collection so additional calls can be chained.</returns>
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
+        // Add accounts feature services
+        services.AddAccounts();
+
         // Add transactions feature services
         services.AddTransactions();
 
