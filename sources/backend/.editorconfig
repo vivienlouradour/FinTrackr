@@ -416,3 +416,6 @@ dotnet_diagnostic.SA1633.severity = none
 
 # Method can be made static
 dotnet_diagnostic.CA1822.severity = warning
+
+# Log through [LoggerMessage] methods
+dotnet_diagnostic.CA1848.severity = warning
