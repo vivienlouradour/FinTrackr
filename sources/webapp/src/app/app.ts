@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { LanguageSwitcher } from './shared/i18n/language-switcher';
+import { LanguageSwitcher } from './shared/components/language-switcher/language-switcher';
 
 @Component({
   imports: [LanguageSwitcher, RouterOutlet],

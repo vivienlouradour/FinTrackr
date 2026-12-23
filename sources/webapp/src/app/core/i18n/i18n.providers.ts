@@ -16,13 +16,13 @@ import {
   TranslocoService,
 } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import type fr from './fr.json';
+import type fr from '../../../i18n/fr.json';
 import { detectLanguage, Language, languages, localeOf } from './language';
 
 /** Bundled rather than fetched, so that a new release never uses old texts. */
 const translations: Record<Language, () => Promise<{ default: typeof fr }>> = {
-  fr: () => import('./fr.json'),
-  en: () => import('./en.json'),
+  fr: () => import('../../../i18n/fr.json'),
+  en: () => import('../../../i18n/en.json'),
 };
 
 @Service()

@@ -2,8 +2,8 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { ApplicationInitStatus, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoPipe } from '@jsverse/transloco';
-import en from './en.json';
-import fr from './fr.json';
+import en from '../../../i18n/en.json';
+import fr from '../../../i18n/fr.json';
 import { provideI18n } from './i18n.providers';
 import { Language } from './language';
 

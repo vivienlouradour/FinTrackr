@@ -1,8 +1,8 @@
 import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideI18n } from './i18n.providers';
+import { provideI18n } from '../../../core/i18n/i18n.providers';
 import { LanguageSwitcher } from './language-switcher';
-import { LanguageService } from './language.service';
+import { LanguageService } from '../../../core/i18n/language.service';
 
 describe('LanguageSwitcher', () => {
   async function setup() {
