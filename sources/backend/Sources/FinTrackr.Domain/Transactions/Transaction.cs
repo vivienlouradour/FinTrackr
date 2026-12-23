@@ -1,3 +1,4 @@
+using FinTrackr.Domain.Accounts;
 using FinTrackr.Domain.Common.Exceptions;
 using FinTrackr.Domain.Common.Models;
 
@@ -22,6 +23,11 @@ public sealed class Transaction : AuditableEntity
     /// Gets the owner account identifier of the transaction.
     /// </summary>
     public Guid AccountId { get; private set; }
+
+    /// <summary>
+    /// Gets the owner account of the transaction, or <see langword="null"/> if it is not loaded.
+    /// </summary>
+    public Account? Account { get; private set; }
 
     /// <summary>
     /// Gets the unique identifier of the transaction asset.

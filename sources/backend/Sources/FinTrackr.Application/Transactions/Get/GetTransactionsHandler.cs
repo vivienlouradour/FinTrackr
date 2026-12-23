@@ -1,5 +1,7 @@
 using FinTrackr.Application.Common.Dtos;
+using FinTrackr.Application.Common.Exceptions;
 using FinTrackr.Application.Common.Interfaces;
+using FinTrackr.Domain.Accounts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -18,15 +20,15 @@ public partial class GetTransactionsHandler(IFinTrackrDbContext dbContext, ILogg
     /// <param name="query">The query for retrieving transactions.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>A paginated list of transactions.</returns>
+    /// <exception cref="EntityNotFoundException">Thrown when the account does not exist.</exception>
     public async Task<PagedList<TransactionDto>> HandleAsync(GetTransactionsQuery query, CancellationToken cancellationToken)
     {
-        // Implementation for handling the get transactions query
-        var dbQuery = dbContext.Transactions.AsQueryable();
-
-        if (query.AccountId.HasValue)
+        if (!await dbContext.Accounts.AnyAsync(a => a.Id == query.AccountId, cancellationToken))
         {
-            dbQuery = dbQuery.Where(t => t.AccountId == query.AccountId.Value);
+            throw new EntityNotFoundException(nameof(Account), query.AccountId);
         }
+
+        var dbQuery = dbContext.Transactions.Where(t => t.AccountId == query.AccountId);
 
         if (query.AssetId.HasValue)
         {
@@ -49,8 +51,8 @@ public partial class GetTransactionsHandler(IFinTrackrDbContext dbContext, ILogg
         var pageSize = query.PageSize > 0 ? query.PageSize : 1;
         var results = await dbQuery
             .OrderByDescending(t => t.Time)
-            .Skip((query.PageNumber - 1) * query.PageSize)
-            .Take(query.PageSize)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
             .Select(transaction => TransactionDto.FromModel(transaction))
             .ToArrayAsync(cancellationToken);
 

@@ -1,4 +1,6 @@
-using FinTrackr.Api.Common;
+using System.Text.Json.Serialization;
+using FinTrackr.Api.Accounts;
+using FinTrackr.Api.Filters;
 using FinTrackr.Api.Transactions;
 using FinTrackr.Application;
 using FinTrackr.Infrastructure;
@@ -26,6 +28,9 @@ builder.Services
     {
         // Reject request bodies with missing properties instead of silently using default values
         options.SerializerOptions.RespectRequiredConstructorParameters = true;
+
+        // Expose enums as text
+        options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
     });
 
 var app = builder.Build();
@@ -57,8 +62,11 @@ app.UseHttpsRedirection();
 // Map application endpoints
 var api = app.MapGroup("/api")
     .AddEndpointFilter<DomainArgumentExceptionFilter>()
+    .AddEndpointFilter<EntityNotFoundExceptionFilter>()
+    .AddEndpointFilter<ConflictExceptionFilter>()
     .ProducesProblem(StatusCodes.Status400BadRequest);
 
+api.MapAccountsEndpoints();
 api.MapTransactionsEndpoints();
 
 app.Run();

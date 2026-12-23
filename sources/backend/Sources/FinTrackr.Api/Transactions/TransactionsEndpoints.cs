@@ -26,14 +26,16 @@ public static class TransactionsEndpoints
             .WithTags("Transactions");
 
         group.MapGet("/", GetTransactionsAsync)
-            .WithName(GetTransactionsEndpointName);
+            .WithName(GetTransactionsEndpointName)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapGet("/{id:guid}", GetTransactionAsync)
             .WithName(GetTransactionEndpointName)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapPost("/", CreateTransactionAsync)
-            .WithName(CreateTransactionEndpointName);
+            .WithName(CreateTransactionEndpointName)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         return app;
     }
@@ -45,11 +47,11 @@ public static class TransactionsEndpoints
         return TypedResults.Ok(result);
     }
 
-    private static async Task<Results<Ok<TransactionDto>, NotFound>> GetTransactionAsync(Guid id, GetTransactionHandler handler, CancellationToken cancellationToken)
+    private static async Task<Ok<TransactionDto>> GetTransactionAsync(Guid id, GetTransactionHandler handler, CancellationToken cancellationToken)
     {
         var result = await handler.HandleAsync(new GetTransactionQuery(id), cancellationToken);
 
-        return result is null ? TypedResults.NotFound() : TypedResults.Ok(result);
+        return TypedResults.Ok(result);
     }
 
     private static async Task<CreatedAtRoute<TransactionDto>> CreateTransactionAsync(CreateTransactionCommand command, CreateTransactionHandler handler, CancellationToken cancellationToken)

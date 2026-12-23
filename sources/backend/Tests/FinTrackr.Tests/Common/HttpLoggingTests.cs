@@ -9,7 +9,7 @@ public class HttpLoggingTests
     private const string HttpLoggingCategory = "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware";
 
     [TestMethod]
-    [DataRow("/api/transactions", "200")]
+    [DataRow("/api/accounts", "200")]
     [DataRow("/api/unknown", "404")]
     public async Task Request_ShouldLogMethodPathAndStatusCode_WithoutQueryString(string path, string expectedStatusCode)
     {
