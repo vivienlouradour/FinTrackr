@@ -1,13 +1,4 @@
-## Type of change
-
-<!-- Check one box, and set the matching `type: *` label on the PR. -->
-
-- [ ] Feature
-- [ ] Fix
-- [ ] Refactor
-- [ ] Tech (non-functional change)
-- [ ] Documentation
-- [ ] Tests
+<!-- Set one `type: *` label on the PR. -->
 
 ## Summary
 

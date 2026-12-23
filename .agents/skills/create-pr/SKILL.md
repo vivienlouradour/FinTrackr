@@ -7,7 +7,7 @@ description: Create a GitHub pull request targeting main from a branch, using th
 
 Branch to use: the one the user gave, otherwise the current branch.
 
-Being asked for the PR covers pushing the branch and creating the PR. It does not cover committing, merging, or enabling auto-merge: never do those here.
+Being asked for the PR covers renaming an unpushed branch (step 1), pushing it and creating the PR. It does not cover committing, merging, or enabling auto-merge: never do those here.
 
 ## 1. Check the branch
 
@@ -15,11 +15,18 @@ Run `git fetch origin`, then look at `git status` and the branch's position rela
 
 - Branch is `main`, or has no commits ahead of `origin/main`: stop and say so.
 - Uncommitted changes on the branch: leave them alone, and mention in the final answer that they are not in the PR.
-- Branch missing on `origin`, or local is ahead: `git push -u origin <branch>`.
+- Branch missing on `origin`: check its name (see below), then `git push -u origin <branch>`.
+- Local is ahead: `git push -u origin <branch>`.
 - Local is behind: use the remote state, without pulling.
 - Local and remote have diverged: stop and ask. Never force-push.
 
 If an open PR already exists for the branch (`gh pr list --head <branch> --base main --state open`), give its link and stop. Do not edit it unless asked.
+
+**Branch name**: `<type>/<short-description>`, in English and kebab-case, with a prefix from the table in step 2, for example `fix/settings-error-messages`.
+
+- Not on `origin` yet and without a known prefix, such as a generated `claude/*` name: choose the type now from `git diff origin/main...<branch>`, then run `git branch -m <branch> <new-name>` before the first push. Describe the change, and drop any generated suffix. Use the new name as `<branch>` in every following step.
+- New name already taken, locally or on `origin`: pick another one. Never overwrite a branch.
+- Already on `origin`: keep the name, even without a known prefix, unless the user asks to rename it.
 
 ## 2. Choose the title and type
 
@@ -27,7 +34,7 @@ Read the whole change, not just the last commit: `git log origin/main..origin/<b
 
 **Title**: short, in English, describing the overall change. No `[Tech]`, `[Feature]` or similar prefix: labels carry that information.
 
-**Type**: exactly one. Decide it once, here: the same choice gives the label (step 4) and the checked box in the body (step 3).
+**Type**: exactly one. It is only carried by the label (step 4): do not repeat it in the body.
 
 | Label            | Branch       | Nature of the change                                 |
 | ---------------- | ------------ | ---------------------------------------------------- |
@@ -49,8 +56,8 @@ Never set `area: *` labels: GitHub Actions derives them from the changed files (
 Start from [.github/pull_request_template.md](../../../.github/pull_request_template.md), read at the time of use. Write in English.
 
 - Keep every heading, in order, and remove the HTML comments.
-- In `Type of change`, keep the whole list and check (`[x]`) only the box of the type chosen in step 2.
-- Always fill in `Summary`. Fill in another section only if it tells the reviewer something useful; otherwise leave it empty under its heading, with no "N/A" or filler. A small PR may have only the type and a summary.
+- Never use checkboxes (`- [ ]`), in any section: GitHub counts them as tasks and shows a progress counter in the PR list.
+- Always fill in `Summary`. Fill in another section only if it tells the reviewer something useful; otherwise leave it empty under its heading, with no "N/A" or filler. A small PR may have only a summary.
 - Be as concise and technical as possible: one or two sentences for `Summary`, then short bullets. No marketing tone, and no paraphrase of the diff line by line.
 - Name what is touched: components, classes, endpoints, migrations, configuration keys, packages. Say what was added, changed or removed.
 - Use Markdown where it makes the text faster to read: `code` for identifiers and paths, **bold** for the component a bullet is about, a table to compare or list many items, a fenced block for a request or command, a Mermaid diagram for a non-trivial flow. Do not add formatting for decoration.
@@ -85,4 +92,4 @@ Run `gh pr view <number> --json labels`.
 
 ## 6. Report
 
-Give the PR link, its title, its labels, and anything the user needs to act on (uncommitted changes, missing screenshot, missing label).
+Give the PR link, its title, its labels, and anything the user needs to act on (renamed branch, uncommitted changes, missing screenshot, missing label).
