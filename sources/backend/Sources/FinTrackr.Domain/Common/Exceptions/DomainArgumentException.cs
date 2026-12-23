@@ -32,6 +32,20 @@ public class DomainArgumentException : ArgumentException
     }
 
     /// <summary>
+    /// Throws an exception if the text is null, empty or made of white-space characters only.
+    /// </summary>
+    /// <param name="value">The value to validate.</param>
+    /// <param name="parameterName">The name of the validated parameter.</param>
+    /// <exception cref="DomainArgumentException">Thrown when the text is null or blank.</exception>
+    internal static void ThrowIfBlank(string? value, string parameterName)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            throw new DomainArgumentException("Cannot be null or blank.", parameterName);
+        }
+    }
+
+    /// <summary>
     /// Throws an exception if the date is not in UTC.
     /// </summary>
     /// <param name="dateTime">The date to validate.</param>
