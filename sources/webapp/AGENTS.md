@@ -37,6 +37,51 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Support light and dark themes: follow the system setting, with a button to change it. Use the theme color tokens only, and check every screen in both.
 - Never convey a gain or a loss by color alone: add a sign or an icon.
 
+### Visual style
+
+The look is a calm, dark-first finance dashboard: a quiet background, clear cards, and figures that stand out. The exact colors are the tokens in `src/styles.css`; the Tailwind shades below are the targets for those tokens, never classes to use in templates.
+
+**Colors**
+
+- Neutrals are slightly blue. Dark: near-black page, a sidebar a touch darker, cards one step lighter. Light: pale blue-gray page, white sidebar and cards.
+- Indigo is the only accent: main button, active item, focus ring, chart line. Use indigo-600 behind white text; indigo-400 in dark and indigo-600 in light for accent text and icons.
+- Gains are emerald-400 in dark and emerald-700 in light. Losses are red-400 in dark and red-700 in light. Red is also for destructive actions.
+- Muted text still needs a 4.5:1 contrast on its own background, including chart axis labels and text on tinted badges.
+
+**Surfaces**
+
+- Cards: thin border, large rounded corners (about 16 px), generous padding, the same gap everywhere. In dark, a faint top-to-bottom gradient; in light, plain white with a very soft shadow.
+- One soft indigo glow at the top of the page background is the only decoration. No other gradient or glow, except a subtle one on the main button.
+- Controls (buttons, fields, icon buttons) have smaller corners than cards (about 8 px). Only the period selector is fully rounded.
+
+**Text**
+
+- One very bold, large figure leads an overview, with tabular digits. Card titles are bold and small; secondary details are muted.
+- Labels above figures and form fields are tiny, bold, muted capitals with wide letter spacing. Write them in normal case and apply `uppercase`.
+- A change over a period is a tinted badge with the amount and the percentage, followed by the period in muted text.
+
+**Layout**
+
+- Desktop: a sidebar with the logo, the main pages, then settings at the bottom. It shows icons and names, and collapses to icons only. The active item has a tinted background, accent text and a small bar on its left edge.
+- Phone: the main pages move to a bottom bar.
+- Page header: title on the left (with a back button on detail pages), then the page's single main action and the theme button on the right. The content below is centered with a maximum width.
+- Overview, from top to bottom: main figure with its change and chart, a row of key figures, then lists in two columns. On phone, everything stacks in one column.
+- Settings: a card with the list of sections next to a card with the selected section.
+
+**Components**
+
+- List row: tinted icon or round asset badge, name with a muted detail below, then the value with its change below, aligned right. A chevron shows that the row opens a page. A list card has a "view all" link in its header.
+- Key figure card: label, figure, change, and a small trend line on the right only when it shows real data.
+- Adding an item to a grid of cards: a last card with a dashed border and a plus icon. It is also the empty state of the grid.
+- Forms open in a dialog over a dimmed, blurred page: title and close button in the header, label above each field, short fields two per row, full-width main button at the bottom. On phone, the dialog takes the full width and the fields stack.
+- Asset search: suggestions under the field, with the symbol in bold, the name muted and the asset type on the right.
+
+**Charts**
+
+- Line chart: one accent line with a fill that fades down, discreet horizontal grid, values on the right, dates below, and a dashed guide with the date and value on hover. The period selector is centered under it.
+- Join the real points with straight segments. Smoothing draws values that never existed, such as a dip below zero before a first deposit.
+- Allocation: a ring with a legend that gives each name and percentage. Never rely on the ring colors alone.
+
 ## TypeScript Best Practices
 
 - Use strict type checking
