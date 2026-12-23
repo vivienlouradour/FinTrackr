@@ -5,7 +5,9 @@ using System.Text.Json.Nodes;
 using FinTrackr.Application.Common.Dtos;
 using FinTrackr.Application.Transactions;
 using FinTrackr.Application.Transactions.Create;
+using FinTrackr.Domain.Accounts;
 using FinTrackr.Domain.Transactions;
+using FinTrackr.Tests.Accounts;
 using FinTrackr.Tests.Helpers;
 using Microsoft.Extensions.Logging;
 
@@ -18,15 +20,21 @@ public class CreateTransactionTests
 
     private static readonly DateTime s_utcNow = new(2026, 12, 21, 21, 0, 0, DateTimeKind.Utc);
 
-    private static readonly CreateTransactionCommand s_validCommand = new(
-        AccountId: new Guid("10000000-0000-0000-0000-000000000001"),
-        AssetId: new Guid("20000000-0000-0000-0000-000000000001"),
-        Type: TransactionType.Sell,
-        Time: s_utcNow.AddDays(-1),
-        Quantity: 10.5m,
-        Price: 100.25m,
-        Fees: 1.1m,
-        Comment: "Test transaction");
+    private readonly Account _account = AccountTestHelper.CreateDbAccount("Main wallet");
+    private readonly CreateTransactionCommand _validCommand;
+
+    public CreateTransactionTests()
+    {
+        _validCommand = new CreateTransactionCommand(
+            AccountId: _account.Id,
+            AssetId: new Guid("20000000-0000-0000-0000-000000000001"),
+            Type: TransactionType.Sell,
+            Time: s_utcNow.AddDays(-1),
+            Quantity: 10.5m,
+            Price: 100.25m,
+            Fees: 1.1m,
+            Comment: "Test transaction");
+    }
 
     [TestMethod]
     public async Task CreateTransaction_WithValidCommand_ShouldReturnCreatedTransaction()
@@ -35,7 +43,7 @@ public class CreateTransactionTests
         await using var host = await BuildHostAsync();
 
         // Act
-        var result = await host.Client.PostAsJsonAsync(Url, s_validCommand);
+        var result = await host.Client.PostAsJsonAsync(Url, _validCommand, ApiJsonOptions.EnumsAsText);
 
         // Assert
         result.StatusCode.Should().Be(HttpStatusCode.Created);
@@ -44,14 +52,14 @@ public class CreateTransactionTests
         transaction.Id.Should().NotBeEmpty();
         transaction.Should().Be(new TransactionDto(
             transaction.Id,
-            s_validCommand.AccountId,
-            s_validCommand.AssetId,
-            s_validCommand.Type,
-            s_validCommand.Time,
-            s_validCommand.Quantity,
-            s_validCommand.Price,
-            s_validCommand.Fees,
-            s_validCommand.Comment));
+            _validCommand.AccountId,
+            _validCommand.AssetId,
+            _validCommand.Type,
+            _validCommand.Time,
+            _validCommand.Quantity,
+            _validCommand.Price,
+            _validCommand.Fees,
+            _validCommand.Comment));
     }
 
     [TestMethod]
@@ -61,14 +69,14 @@ public class CreateTransactionTests
         await using var host = await BuildHostAsync();
 
         // Act
-        var result = await host.Client.PostAsJsonAsync(Url, s_validCommand);
+        var result = await host.Client.PostAsJsonAsync(Url, _validCommand, ApiJsonOptions.EnumsAsText);
 
         // Assert
         var created = await ReadTransactionAsync(result);
         result.Headers.Location.Should().NotBeNull();
         result.Headers.Location.AbsolutePath.Should().Be($"{Url}/{created.Id}");
 
-        var persisted = await host.Client.GetFromJsonAsync<TransactionDto>(result.Headers.Location);
+        var persisted = await host.Client.GetFromJsonAsync<TransactionDto>(result.Headers.Location, ApiJsonOptions.EnumsAsText);
         persisted.Should().Be(created);
     }
 
@@ -113,13 +121,13 @@ public class CreateTransactionTests
     [TestMethod]
     public async Task CreateTransaction_WithEmptyAccountId_ShouldReturnBadRequest()
     {
-        await AssertInvalidCommandAsync(s_validCommand with { AccountId = Guid.Empty }, "Cannot be null or default. (Parameter 'accountId')");
+        await AssertInvalidCommandAsync(_validCommand with { AccountId = Guid.Empty }, "Cannot be null or default. (Parameter 'accountId')");
     }
 
     [TestMethod]
     public async Task CreateTransaction_WithEmptyAssetId_ShouldReturnBadRequest()
     {
-        await AssertInvalidCommandAsync(s_validCommand with { AssetId = Guid.Empty }, "Cannot be null or default. (Parameter 'assetId')");
+        await AssertInvalidCommandAsync(_validCommand with { AssetId = Guid.Empty }, "Cannot be null or default. (Parameter 'assetId')");
     }
 
     [TestMethod]
@@ -127,13 +135,59 @@ public class CreateTransactionTests
     {
         var time = DateTime.SpecifyKind(s_utcNow, DateTimeKind.Unspecified);
 
-        await AssertInvalidCommandAsync(s_validCommand with { Time = time }, "Must be in UTC format (found 'Unspecified'). (Parameter 'time')");
+        await AssertInvalidCommandAsync(_validCommand with { Time = time }, "Must be in UTC format (found 'Unspecified'). (Parameter 'time')");
     }
 
     [TestMethod]
-    public async Task CreateTransaction_WithUndefinedType_ShouldReturnBadRequest()
+    public async Task CreateTransaction_WithInvalidType_ShouldReturnBadRequest()
     {
-        await AssertInvalidCommandAsync(s_validCommand with { Type = (TransactionType)5 }, "Must be a defined TransactionType (found '5'). (Parameter 'type')");
+        // Arrange
+        await using var host = await BuildHostAsync();
+        JsonNode[] invalidTypes = ["Unknown", (int)TransactionType.Sell];
+
+        foreach (var invalidType in invalidTypes)
+        {
+            var body = CreateBodyWithout();
+            body["type"] = invalidType;
+
+            // Act
+            var result = await host.Client.PostAsJsonAsync(Url, body);
+
+            // Assert
+            await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.BadRequest);
+        }
+
+        await AssertNoTransactionAsync(host);
+    }
+
+    [TestMethod]
+    public async Task CreateTransaction_WithValidCommand_ShouldReturnTypeAsText()
+    {
+        // Arrange
+        await using var host = await BuildHostAsync();
+
+        // Act
+        var result = await host.Client.PostAsJsonAsync(Url, _validCommand, ApiJsonOptions.EnumsAsText);
+
+        // Assert
+        var transaction = await result.Content.ReadFromJsonAsync<JsonObject>();
+        transaction.Should().NotBeNull();
+        transaction["type"]!.ToJsonString().Should().Be("\"Sell\"");
+    }
+
+    [TestMethod]
+    public async Task CreateTransaction_WithUnknownAccount_ShouldReturnNotFound()
+    {
+        // Arrange
+        await using var host = await BuildHostAsync();
+        var accountId = Guid.NewGuid();
+
+        // Act
+        var result = await host.Client.PostAsJsonAsync(Url, _validCommand with { AccountId = accountId }, ApiJsonOptions.EnumsAsText);
+
+        // Assert
+        await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.NotFound, $"Account {accountId} not found");
+        await AssertNoTransactionAsync(host);
     }
 
     [TestMethod]
@@ -141,19 +195,19 @@ public class CreateTransactionTests
     [DataRow(-1)]
     public async Task CreateTransaction_WithNegativeOrZeroQuantity_ShouldReturnBadRequest(int quantity)
     {
-        await AssertInvalidCommandAsync(s_validCommand with { Quantity = quantity }, "Must be greater than zero. (Parameter 'quantity')");
+        await AssertInvalidCommandAsync(_validCommand with { Quantity = quantity }, "Must be greater than zero. (Parameter 'quantity')");
     }
 
     [TestMethod]
     public async Task CreateTransaction_WithNegativePrice_ShouldReturnBadRequest()
     {
-        await AssertInvalidCommandAsync(s_validCommand with { Price = -0.01m }, "Cannot be negative. (Parameter 'price')");
+        await AssertInvalidCommandAsync(_validCommand with { Price = -0.01m }, "Cannot be negative. (Parameter 'price')");
     }
 
     [TestMethod]
     public async Task CreateTransaction_WithNegativeFees_ShouldReturnBadRequest()
     {
-        await AssertInvalidCommandAsync(s_validCommand with { Fees = -0.01m }, "Cannot be negative. (Parameter 'fees')");
+        await AssertInvalidCommandAsync(_validCommand with { Fees = -0.01m }, "Cannot be negative. (Parameter 'fees')");
     }
 
     [TestMethod]
@@ -161,7 +215,7 @@ public class CreateTransactionTests
     {
         var comment = new string('a', Transaction.CommentMaxLength + 1);
 
-        await AssertInvalidCommandAsync(s_validCommand with { Comment = comment }, "Cannot exceed 1000 characters (found 1001). (Parameter 'comment')");
+        await AssertInvalidCommandAsync(_validCommand with { Comment = comment }, "Cannot exceed 1000 characters (found 1001). (Parameter 'comment')");
     }
 
     [TestMethod]
@@ -169,7 +223,7 @@ public class CreateTransactionTests
     {
         // Arrange
         await using var host = await BuildHostAsync();
-        var command = s_validCommand with
+        var command = _validCommand with
         {
             Price = 0m,
             Fees = 0m,
@@ -177,7 +231,7 @@ public class CreateTransactionTests
         };
 
         // Act
-        var result = await host.Client.PostAsJsonAsync(Url, command);
+        var result = await host.Client.PostAsJsonAsync(Url, command, ApiJsonOptions.EnumsAsText);
 
         // Assert
         result.StatusCode.Should().Be(HttpStatusCode.Created);
@@ -190,14 +244,14 @@ public class CreateTransactionTests
         await using var host = await BuildHostAsync();
 
         // Act
-        var result = await host.Client.PostAsJsonAsync(Url, s_validCommand);
+        var result = await host.Client.PostAsJsonAsync(Url, _validCommand, ApiJsonOptions.EnumsAsText);
 
         // Assert
         var transaction = await ReadTransactionAsync(result);
         var log = host.Logs.GetSnapshot().Should().ContainSingle(log => log.Category == typeof(CreateTransactionHandler).FullName).Subject;
         log.Level.Should().Be(LogLevel.Information);
-        log.Message.Should().Be($"Transaction {transaction.Id} created for account {s_validCommand.AccountId}");
-        host.Logs.GetSnapshot().Should().NotContain(log => log.Message.Contains(s_validCommand.Comment!));
+        log.Message.Should().Be($"Transaction {transaction.Id} created for account {_validCommand.AccountId}");
+        host.Logs.GetSnapshot().Should().NotContain(log => log.Message.Contains(_validCommand.Comment!));
     }
 
     [TestMethod]
@@ -207,7 +261,7 @@ public class CreateTransactionTests
         await using var host = await BuildHostAsync();
 
         // Act
-        await host.Client.PostAsJsonAsync(Url, s_validCommand with { Quantity = -1 });
+        await host.Client.PostAsJsonAsync(Url, _validCommand with { Quantity = -1 }, ApiJsonOptions.EnumsAsText);
 
         // Assert
         var logs = host.Logs.GetSnapshot();
@@ -217,17 +271,30 @@ public class CreateTransactionTests
         logs.Should().NotContain(log => log.Category == typeof(CreateTransactionHandler).FullName);
     }
 
-    private static Task<FinTrackrTestHost> BuildHostAsync()
+    private static async Task<TransactionDto> ReadTransactionAsync(HttpResponseMessage response)
+    {
+        var transaction = await response.Content.ReadFromJsonAsync<TransactionDto>(ApiJsonOptions.EnumsAsText);
+        transaction.Should().NotBeNull();
+
+        return transaction;
+    }
+
+    private Task<FinTrackrTestHost> BuildHostAsync()
     {
         return FinTrackrTestHostBuilder
             .Create
             .WithTime(s_utcNow)
+            .WithSeedData(async db =>
+            {
+                db.Accounts.Add(_account);
+                await db.SaveChangesAsync(CancellationToken.None);
+            })
             .BuildAsync();
     }
 
-    private static JsonObject CreateBodyWithout(params string[] propertyNames)
+    private JsonObject CreateBodyWithout(params string[] propertyNames)
     {
-        var body = JsonSerializer.SerializeToNode(s_validCommand, JsonSerializerOptions.Web)!.AsObject();
+        var body = JsonSerializer.SerializeToNode(_validCommand, ApiJsonOptions.EnumsAsText)!.AsObject();
         foreach (var propertyName in propertyNames)
         {
             body.Remove(JsonNamingPolicy.CamelCase.ConvertName(propertyName)).Should().BeTrue();
@@ -236,30 +303,22 @@ public class CreateTransactionTests
         return body;
     }
 
-    private static async Task<TransactionDto> ReadTransactionAsync(HttpResponseMessage response)
-    {
-        var transaction = await response.Content.ReadFromJsonAsync<TransactionDto>();
-        transaction.Should().NotBeNull();
-
-        return transaction;
-    }
-
-    private static async Task AssertInvalidCommandAsync(CreateTransactionCommand command, string expectedDetail)
+    private async Task AssertInvalidCommandAsync(CreateTransactionCommand command, string expectedDetail)
     {
         // Arrange
         await using var host = await BuildHostAsync();
 
         // Act
-        var result = await host.Client.PostAsJsonAsync(Url, command);
+        var result = await host.Client.PostAsJsonAsync(Url, command, ApiJsonOptions.EnumsAsText);
 
         // Assert
         await AssertionHelper.AssertResponseProblemAsync(result, HttpStatusCode.BadRequest, expectedDetail);
         await AssertNoTransactionAsync(host);
     }
 
-    private static async Task AssertNoTransactionAsync(FinTrackrTestHost host)
+    private async Task AssertNoTransactionAsync(FinTrackrTestHost host)
     {
-        var transactions = await host.Client.GetFromJsonAsync<PagedList<TransactionDto>>(Url);
+        var transactions = await host.Client.GetFromJsonAsync<PagedList<TransactionDto>>($"{Url}?accountId={_account.Id}", ApiJsonOptions.EnumsAsText);
         transactions.Should().NotBeNull();
         transactions.TotalCount.Should().Be(0);
     }

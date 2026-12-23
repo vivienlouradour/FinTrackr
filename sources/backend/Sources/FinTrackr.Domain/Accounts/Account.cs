@@ -1,5 +1,6 @@
 using FinTrackr.Domain.Common.Exceptions;
 using FinTrackr.Domain.Common.Models;
+using FinTrackr.Domain.Transactions;
 
 namespace FinTrackr.Domain.Accounts;
 
@@ -17,6 +18,8 @@ public sealed class Account : AuditableEntity
     /// The maximum length of the description.
     /// </summary>
     public const int DescriptionMaxLength = 1000;
+
+    private readonly List<Transaction> _transactions = [];
 
     private Account()
         : base()
@@ -42,6 +45,11 @@ public sealed class Account : AuditableEntity
     /// Gets the description of the account, or <see langword="null"/> if it has none.
     /// </summary>
     public string? Description { get; private set; }
+
+    /// <summary>
+    /// Gets the transactions of the account. Empty unless they are explicitly loaded.
+    /// </summary>
+    public IReadOnlyCollection<Transaction> Transactions => _transactions;
 
     /// <summary>
     /// Creates an account.
