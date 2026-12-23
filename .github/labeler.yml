@@ -1,0 +1,29 @@
+# Rules for the `area: *` labels, applied by .github/workflows/pr-labeler.yml.
+# Labels listed here are removed when they no longer match: never add `type: *` labels, which are set by hand.
+
+"area: frontend":
+  - changed-files:
+      # One changed file must match every glob: webapp files, except the infrastructure ones.
+      - all-globs-to-any-file:
+          - "sources/webapp/**"
+          - "!sources/webapp/{Dockerfile,.dockerignore,nginx.conf}"
+
+"area: backend":
+  - changed-files:
+      - all-globs-to-any-file:
+          - "sources/backend/**"
+          - "!sources/backend/{Dockerfile,.dockerignore}"
+
+"area: ci-cd":
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+          - ".github/scripts/**"
+          - ".github/labeler.yml"
+
+"area: infrastructure":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "sources/*/{Dockerfile,.dockerignore}"
+          - "sources/webapp/nginx.conf"
+          - "**/*compose*.{yml,yaml}"
