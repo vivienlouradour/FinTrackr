@@ -13,5 +13,6 @@
   <Folder Name="/Tests/">
     <Project Path="Tests/FinTrackr.Testing/FinTrackr.Testing.csproj" Id="1718a517-60ae-4bac-b7fe-176fe6ea5f07" />
     <Project Path="Tests/FinTrackr.Tests/FinTrackr.Tests.csproj" Id="6e6b55f6-761d-4efa-b577-2fd778b06d9d" />
+    <Project Path="Tests/FinTrackr.UnitTests/FinTrackr.UnitTests.csproj" />
   </Folder>
 </Solution>

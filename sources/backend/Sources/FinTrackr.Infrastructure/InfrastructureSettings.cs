@@ -33,12 +33,12 @@ internal sealed partial class InfrastructureSettings
     {
         if (!DatabaseFileNameRegex().IsMatch(options.DatabaseFileName))
         {
-            throw new InvalidOperationException($"Incorrect '{InfrastructureOptions.SectionName}:{nameof(options.DatabaseFileName)}' option : '{options.DatabaseFileName}. Expected format : 'file-name_example01.db'.");
+            throw new InvalidOperationException($"Incorrect '{InfrastructureOptions.SectionName}:{nameof(options.DatabaseFileName)}' option : '{options.DatabaseFileName}'. Expected format : 'file-name_example01.db'.");
         }
 
         if (string.IsNullOrWhiteSpace(options.DataDirectory))
         {
-            throw new InvalidOperationException($"Incorrect '{InfrastructureOptions.SectionName}:{nameof(options.DatabaseFileName)}' option : '{options.DatabaseFileName}. Cannot be empty.");
+            throw new InvalidOperationException($"Incorrect '{InfrastructureOptions.SectionName}:{nameof(options.DataDirectory)}' option : '{options.DataDirectory}'. Cannot be empty.");
         }
 
         var dataDirectoryFullPath = Path.IsPathFullyQualified(options.DataDirectory)
