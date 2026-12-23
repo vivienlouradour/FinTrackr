@@ -3,6 +3,10 @@
     "angular-cli": {
       "command": "npm",
       "args": ["exec", "--prefix", "sources/webapp", "--yes", "--", "@angular/cli", "mcp"]
+    },
+    "spartan-ui": {
+      "command": "npx",
+      "args": ["-y", "@spartan-ng/mcp@1"]
     }
   }
 }
