@@ -1,0 +1,40 @@
+<app-page-action [label]="'accounts.add' | transloco" (action)="openForm()" />
+
+@if (accounts.hasValue()) {
+  <ul
+    #list
+    tabindex="-1"
+    class="grid gap-4 outline-none sm:grid-cols-2 lg:grid-cols-3">
+    @for (item of accounts.value(); track item.account.id) {
+      <li>
+        <app-account-card
+          [item]="item"
+          (edit)="openForm(item.account)"
+          (delete)="openDeletion(item)" />
+      </li>
+    }
+    <li>
+      <button
+        type="button"
+        class="text-muted-foreground hover:border-ring hover:text-foreground focus-visible:ring-ring flex h-full min-h-36 w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed text-sm font-medium transition-colors outline-none focus-visible:ring-2 sm:min-h-44"
+        (click)="openForm()">
+        <span
+          class="bg-card flex size-11 items-center justify-center rounded-md border text-xl">
+          <ng-icon name="lucidePlus" />
+        </span>
+        {{ 'accounts.add' | transloco }}
+      </button>
+    </li>
+  </ul>
+} @else if (accounts.error()) {
+  <app-accounts-error (retry)="accounts.reload()" />
+} @else {
+  <div
+    role="status"
+    class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+    [attr.aria-label]="'common.loading' | transloco">
+    @for (placeholder of [1, 2, 3]; track placeholder) {
+      <div hlmSkeleton class="h-44"></div>
+    }
+  </div>
+}

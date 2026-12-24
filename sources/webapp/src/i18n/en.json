@@ -1,4 +1,10 @@
 {
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "loading": "Loading",
+    "retry": "Try again"
+  },
   "language": {
     "label": "Language"
   },
@@ -18,12 +24,67 @@
   "dashboard": {
     "title": "Dashboard"
   },
+  "accounts": {
+    "title": "Accounts",
+    "add": "Add account",
+    "editNamed": "Edit account {{ name }}",
+    "deleteNamed": "Delete account {{ name }}",
+    "type": {
+      "Crypto": "Crypto"
+    },
+    "currency": {
+      "EUR": "Euro (EUR)"
+    },
+    "summary": {
+      "empty": "No transactions",
+      "text": "{{ transactions }} over {{ holdings }}",
+      "transactions": {
+        "one": "{{ count }} transaction",
+        "other": "{{ count }} transactions"
+      },
+      "holdings": {
+        "one": "{{ count }} holding",
+        "other": "{{ count }} holdings"
+      }
+    },
+    "error": {
+      "title": "The accounts could not be loaded",
+      "description": "Check that the server is running, then try again."
+    },
+    "detail": {
+      "title": "Account",
+      "description": "Description",
+      "notFound": "Account not found",
+      "notFoundDescription": "It may have been deleted."
+    },
+    "form": {
+      "createTitle": "New account",
+      "editTitle": "Edit account",
+      "name": "Name",
+      "type": "Type",
+      "currency": "Currency",
+      "description": "Description (optional)",
+      "create": "Create",
+      "save": "Save",
+      "nameRequired": "Enter a name.",
+      "nameTaken": "Another account already has this name.",
+      "saveFailed": "The account could not be saved. Try again."
+    },
+    "deletion": {
+      "title": "Delete the account “{{ name }}”?",
+      "description": "The account will be permanently deleted. This cannot be undone.",
+      "transactions": {
+        "one": "{{ count }} transaction of this account will also be deleted.",
+        "other": "The {{ count }} transactions of this account will also be deleted."
+      },
+      "typeName": "To confirm, type the name of the account:",
+      "confirm": "Delete account",
+      "failed": "The account could not be deleted. Try again."
+    }
+  },
   "settings": {
     "title": "Settings",
     "sections": "Settings sections",
-    "accounts": {
-      "title": "Accounts"
-    },
     "appearance": {
       "title": "Appearance"
     }
