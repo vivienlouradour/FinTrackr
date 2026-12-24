@@ -12,6 +12,12 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'accounts',
+    title: 'accounts.title',
+    loadChildren: () =>
+      import('./features/accounts/accounts.routes').then(m => m.accountsRoutes),
+  },
+  {
     path: 'settings',
     title: 'settings.title',
     loadChildren: () =>

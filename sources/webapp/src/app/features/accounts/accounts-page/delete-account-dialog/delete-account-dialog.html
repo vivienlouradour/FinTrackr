@@ -1,0 +1,63 @@
+<form class="flex flex-col gap-6" novalidate (submit)="confirm($event)">
+  <div hlmDialogHeader>
+    <h2 hlmDialogTitle class="pe-10 leading-snug break-words">
+      {{ 'accounts.deletion.title' | transloco: { name: account.name } }}
+    </h2>
+    <p hlmDialogDescription>
+      {{ 'accounts.deletion.description' | transloco }}
+    </p>
+  </div>
+
+  @if (transactionCount > 0) {
+    <p
+      class="bg-destructive/10 text-destructive border-destructive/30 flex items-center gap-3 rounded-md border p-3 text-sm font-medium">
+      <ng-icon class="shrink-0 text-xl" name="lucideTriangleAlert" />
+      {{
+        transactionCount
+          | i18nPlural: transactionTexts
+          | transloco: { count: transactionCount | number }
+      }}
+    </p>
+
+    <div hlmField>
+      <!-- Not in capitals: the name must be typed as it is written -->
+      <label
+        hlmFieldLabel
+        for="account-confirmation"
+        class="block w-full text-sm font-normal tracking-normal break-words normal-case">
+        {{ 'accounts.deletion.typeName' | transloco }}
+        <strong class="text-foreground">{{ account.name }}</strong>
+      </label>
+      <input
+        #confirmation
+        hlmInput
+        id="account-confirmation"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="typedName()"
+        (input)="typedName.set(confirmation.value)" />
+    </div>
+  }
+
+  @if (hasFailed()) {
+    <p class="text-destructive text-sm" role="alert">
+      {{ 'accounts.deletion.failed' | transloco }}
+    </p>
+  }
+
+  <div hlmDialogFooter>
+    <button hlmBtn hlmDialogClose variant="outline" type="button">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button
+      hlmBtn
+      variant="destructive"
+      type="submit"
+      [disabled]="!isConfirmed() || isDeleting()">
+      @if (isDeleting()) {
+        <hlm-spinner [aria-label]="'common.loading' | transloco" />
+      }
+      {{ 'accounts.deletion.confirm' | transloco }}
+    </button>
+  </div>
+</form>

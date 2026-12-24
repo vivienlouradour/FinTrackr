@@ -1,0 +1,21 @@
+@let transactions = summary().transactionCount;
+@let holdings = summary().assetCount;
+
+@if (transactions === 0) {
+  {{ 'accounts.summary.empty' | transloco }}
+} @else {
+  {{
+    'accounts.summary.text'
+      | transloco
+        : {
+            transactions:
+              transactions
+              | i18nPlural: transactionTexts
+              | transloco: { count: transactions | number },
+            holdings:
+              holdings
+              | i18nPlural: holdingTexts
+              | transloco: { count: holdings | number },
+          }
+  }}
+}

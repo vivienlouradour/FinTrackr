@@ -5,6 +5,7 @@ import {
 import {
   provideRouter,
   TitleStrategy,
+  withComponentInputBinding,
   withInMemoryScrolling,
 } from '@angular/router';
 import { provideHlmSidebarConfig } from '@spartan-ng/helm/sidebar';
@@ -17,6 +18,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
+      withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })
     ),
     provideI18n(),

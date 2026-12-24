@@ -1,0 +1,55 @@
+<a hlmBtn variant="ghost" class="mb-4 -ml-3" routerLink="..">
+  <ng-icon name="lucideArrowLeft" />
+  {{ 'accounts.title' | transloco }}
+</a>
+
+@if (item(); as item) {
+  <section hlmCard aria-labelledby="account-name">
+    <div hlmCardHeader>
+      <h2 hlmCardTitle id="account-name" class="text-xl break-words">
+        {{ item.account.name }}
+      </h2>
+      <p hlmCardDescription>
+        <app-account-summary [summary]="item.summary" />
+      </p>
+      <div hlmCardAction>
+        <span hlmBadge variant="secondary">
+          {{ 'accounts.type.' + item.account.type | transloco }}
+        </span>
+      </div>
+    </div>
+    <dl hlmCardContent class="grid gap-6">
+      <div class="grid gap-1.5">
+        <dt
+          class="text-muted-foreground text-xs font-bold tracking-wider uppercase">
+          {{ 'accounts.form.currency' | transloco }}
+        </dt>
+        <dd>{{ 'accounts.currency.' + item.account.currency | transloco }}</dd>
+      </div>
+      @if (item.account.description; as description) {
+        <div class="grid gap-1.5">
+          <dt
+            class="text-muted-foreground text-xs font-bold tracking-wider uppercase">
+            {{ 'accounts.detail.description' | transloco }}
+          </dt>
+          <dd class="break-words whitespace-pre-line">{{ description }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+} @else if (accounts.error()) {
+  <app-accounts-error (retry)="accounts.reload()" />
+} @else if (accounts.hasValue()) {
+  <div hlmEmpty>
+    <div hlmEmptyHeader>
+      <h2 hlmEmptyTitle>{{ 'accounts.detail.notFound' | transloco }}</h2>
+      <p hlmEmptyDescription>
+        {{ 'accounts.detail.notFoundDescription' | transloco }}
+      </p>
+    </div>
+  </div>
+} @else {
+  <div role="status" [attr.aria-label]="'common.loading' | transloco">
+    <div hlmSkeleton class="h-48"></div>
+  </div>
+}

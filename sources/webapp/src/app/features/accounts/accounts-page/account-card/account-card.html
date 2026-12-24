@@ -1,0 +1,48 @@
+@let account = item().account;
+
+<article
+  hlmCard
+  class="hover:border-ring/50 relative h-full transition-colors sm:min-h-44">
+  <div hlmCardHeader>
+    <h2 hlmCardTitle class="text-base">
+      <!-- The link covers the whole card -->
+      <a
+        class="focus-visible:after:ring-ring line-clamp-2 break-words outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-inset"
+        [routerLink]="[account.id]">
+        {{ account.name }}
+      </a>
+    </h2>
+    <p hlmCardDescription>
+      <app-account-summary [summary]="item().summary" />
+    </p>
+    <div hlmCardAction>
+      <span hlmBadge variant="secondary">
+        {{ 'accounts.type.' + account.type | transloco }}
+      </span>
+    </div>
+  </div>
+  <div hlmCardFooter class="relative mt-auto ml-auto gap-2">
+    <button
+      hlmBtn
+      variant="outline"
+      size="icon"
+      type="button"
+      [attr.aria-label]="
+        'accounts.editNamed' | transloco: { name: account.name }
+      "
+      (click)="edit.emit()">
+      <ng-icon class="text-accent-foreground" name="lucidePencil" />
+    </button>
+    <button
+      hlmBtn
+      variant="outline"
+      size="icon"
+      type="button"
+      [attr.aria-label]="
+        'accounts.deleteNamed' | transloco: { name: account.name }
+      "
+      (click)="delete.emit()">
+      <ng-icon class="text-destructive" name="lucideTrash2" />
+    </button>
+  </div>
+</article>
