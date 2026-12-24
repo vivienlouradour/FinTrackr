@@ -98,8 +98,4 @@
     );
     background-repeat: no-repeat;
   }
-  /* Tailwind keeps the default cursor on buttons */
-  button:not(:disabled) {
-    cursor: pointer;
-  }
 }
