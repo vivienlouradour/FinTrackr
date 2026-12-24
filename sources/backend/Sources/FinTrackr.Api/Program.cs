@@ -65,7 +65,11 @@ else
 // Return error responses without a body as problem details
 app.UseStatusCodePages();
 
-app.UseHttpsRedirection();
+// The webapp dev server calls the API over HTTP: a redirect would send the browser to another origin, which it blocks
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 // Map application endpoints
 var api = app.MapGroup("/api")
