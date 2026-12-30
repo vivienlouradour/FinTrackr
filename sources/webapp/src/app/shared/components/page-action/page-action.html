@@ -1,0 +1,11 @@
+<ng-template #button>
+  <button
+    hlmBtn
+    type="button"
+    class="max-md:size-9 max-md:px-0"
+    [attr.aria-label]="label()"
+    (click)="action.emit()">
+    <ng-icon name="lucidePlus" />
+    <span class="max-md:hidden">{{ label() }}</span>
+  </button>
+</ng-template>

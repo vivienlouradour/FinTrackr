@@ -71,7 +71,7 @@ The look is a calm, dark-first finance dashboard: a quiet background, clear card
 
 - Desktop: a sidebar with the logo, the main pages, then settings at the bottom. It shows icons and names, and collapses to icons only. The active item has a tinted background, accent text and a small bar on its left edge.
 - Phone: the main pages move to a bottom bar.
-- Page header: title on the left (with a back button on detail pages), then the page's single main action and the theme button on the right. The content below is centered with a maximum width.
+- Page header: title on the left (with a back button on detail pages), then the page's single main action and the theme button on the right. Declare that action in the template of the page with `app-page-action` (`src/app/shared/components/page-action`), never in the header itself. The content below is centered with a maximum width.
 - Overview, from top to bottom: main figure with its change and chart, a row of key figures, then lists in two columns. On phone, everything stacks in one column.
 - Settings: a card with the list of sections next to a card with the selected section.
 
@@ -80,7 +80,7 @@ The look is a calm, dark-first finance dashboard: a quiet background, clear card
 - List row: tinted icon or round asset badge, name with a muted detail below, then the value with its change below, aligned right. A chevron shows that the row opens a page. A list card has a "view all" link in its header.
 - Key figure card: label, figure, change, and a small trend line on the right only when it shows real data.
 - Adding an item to a grid of cards: a last card with a dashed border and a plus icon. It is also the empty state of the grid.
-- Forms open in a dialog over a dimmed, blurred page: title and close button in the header, label above each field, short fields two per row, full-width main button at the bottom. On phone, the dialog takes the full width and the fields stack.
+- Forms open in a dialog over a dimmed, blurred page: title and close button in the header, label above each field, short fields two per row, then a cancel button and the main button at the bottom right, no wider than their text. On phone, the dialog takes the full width, and the fields and buttons stack.
 - Asset search: suggestions under the field, with the symbol in bold, the name muted and the asset type on the right.
 
 **Charts**

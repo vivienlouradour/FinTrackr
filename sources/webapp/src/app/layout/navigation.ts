@@ -1,4 +1,8 @@
-import { lucideLayoutDashboard, lucideSettings2 } from '@ng-icons/lucide';
+import {
+  lucideLandmark,
+  lucideLayoutDashboard,
+  lucideSettings2,
+} from '@ng-icons/lucide';
 
 export interface NavigationItem {
   path: string;
@@ -7,10 +11,15 @@ export interface NavigationItem {
   icon: keyof typeof navigationIcons;
 }
 
-export const navigationIcons = { lucideLayoutDashboard, lucideSettings2 };
+export const navigationIcons = {
+  lucideLandmark,
+  lucideLayoutDashboard,
+  lucideSettings2,
+};
 
 export const mainItems: NavigationItem[] = [
   { path: '/', label: 'dashboard.title', icon: 'lucideLayoutDashboard' },
+  { path: '/accounts', label: 'accounts.title', icon: 'lucideLandmark' },
 ];
 
 export const settingsItem: NavigationItem = {

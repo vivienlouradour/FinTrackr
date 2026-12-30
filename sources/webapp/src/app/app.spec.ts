@@ -50,7 +50,7 @@ describe('App', () => {
   it('should open the first section of the settings', async () => {
     const { router, title, activePages } = await open('/settings');
 
-    expect(router.url).toBe('/settings/accounts');
+    expect(router.url).toBe('/settings/appearance');
     expect(title).toBe('Paramètres');
     expect(activePages).toEqual(['Paramètres']);
   });

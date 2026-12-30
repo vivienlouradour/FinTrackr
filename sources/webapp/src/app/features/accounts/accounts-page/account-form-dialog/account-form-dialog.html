@@ -1,0 +1,101 @@
+<form class="flex flex-col gap-6" [formRoot]="form">
+  <div hlmDialogHeader>
+    <h2 hlmDialogTitle>
+      {{
+        (account ? 'accounts.form.editTitle' : 'accounts.form.createTitle')
+          | transloco
+      }}
+    </h2>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div hlmField class="sm:col-span-2">
+      <label hlmFieldLabel for="account-name">
+        {{ 'accounts.form.name' | transloco }}
+      </label>
+      <input
+        hlmInput
+        id="account-name"
+        autocomplete="off"
+        aria-required="true"
+        [formField]="form.name" />
+      <hlm-field-error validator="required">
+        {{ 'accounts.form.nameRequired' | transloco }}
+      </hlm-field-error>
+      <hlm-field-error validator="nameTaken">
+        {{ 'accounts.form.nameTaken' | transloco }}
+      </hlm-field-error>
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="account-type">
+        {{ 'accounts.form.type' | transloco }}
+      </label>
+      <hlm-select [formField]="form.type" [itemToString]="typeLabel">
+        <hlm-select-trigger buttonId="account-type" class="w-full">
+          <hlm-select-value />
+        </hlm-select-trigger>
+        <hlm-select-content *hlmSelectPortal>
+          <hlm-select-group>
+            @for (type of types; track type) {
+              <hlm-select-item [value]="type">
+                {{ typeLabel(type) }}
+              </hlm-select-item>
+            }
+          </hlm-select-group>
+        </hlm-select-content>
+      </hlm-select>
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="account-currency">
+        {{ 'accounts.form.currency' | transloco }}
+      </label>
+      <hlm-select [formField]="form.currency" [itemToString]="currencyLabel">
+        <hlm-select-trigger buttonId="account-currency" class="w-full">
+          <hlm-select-value />
+        </hlm-select-trigger>
+        <hlm-select-content *hlmSelectPortal>
+          <hlm-select-group>
+            @for (currency of currencies; track currency) {
+              <hlm-select-item [value]="currency">
+                {{ currencyLabel(currency) }}
+              </hlm-select-item>
+            }
+          </hlm-select-group>
+        </hlm-select-content>
+      </hlm-select>
+    </div>
+
+    <div hlmField class="sm:col-span-2">
+      <label hlmFieldLabel for="account-description">
+        {{ 'accounts.form.description' | transloco }}
+      </label>
+      <textarea
+        hlmTextarea
+        id="account-description"
+        class="max-h-40"
+        [formField]="form.description"></textarea>
+    </div>
+  </div>
+
+  @for (error of form().errors(); track error) {
+    <p class="text-destructive text-sm" role="alert">
+      {{ 'accounts.form.saveFailed' | transloco }}
+    </p>
+  }
+
+  <div hlmDialogFooter>
+    <button hlmBtn hlmDialogClose variant="outline" type="button">
+      {{ 'common.cancel' | transloco }}
+    </button>
+    <button hlmBtn type="submit" [disabled]="form().submitting()">
+      @if (form().submitting()) {
+        <hlm-spinner [aria-label]="'common.loading' | transloco" />
+      }
+      {{
+        (account ? 'accounts.form.save' : 'accounts.form.create') | transloco
+      }}
+    </button>
+  </div>
+</form>

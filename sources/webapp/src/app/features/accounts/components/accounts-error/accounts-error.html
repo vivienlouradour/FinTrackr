@@ -1,0 +1,14 @@
+<div hlmEmpty role="alert">
+  <div hlmEmptyHeader>
+    <div hlmEmptyMedia variant="icon">
+      <ng-icon name="lucideTriangleAlert" />
+    </div>
+    <h2 hlmEmptyTitle>{{ 'accounts.error.title' | transloco }}</h2>
+    <p hlmEmptyDescription>{{ 'accounts.error.description' | transloco }}</p>
+  </div>
+  <div hlmEmptyContent>
+    <button hlmBtn variant="outline" type="button" (click)="retry.emit()">
+      {{ 'common.retry' | transloco }}
+    </button>
+  </div>
+</div>

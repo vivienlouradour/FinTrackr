@@ -17,16 +17,13 @@ describe('SettingsPage', () => {
     return harness.routeNativeElement!;
   }
 
-  it('should list the sections and show the selected one', async () => {
-    const element = await open('/accounts');
+  it('should list the sections and show the first one', async () => {
+    const element = await open('/');
 
     const links = [...element.querySelectorAll('nav a')];
-    expect(links.map(link => link.textContent.trim())).toEqual([
-      'Comptes',
-      'Apparence',
-    ]);
+    expect(links.map(link => link.textContent.trim())).toEqual(['Apparence']);
     expect(links[0].getAttribute('aria-current')).toBe('page');
-    expect(element.querySelector('h2')?.textContent.trim()).toBe('Comptes');
+    expect(element.querySelector('h2')?.textContent.trim()).toBe('Apparence');
   });
 
   it('should show the theme and the language in the appearance', async () => {

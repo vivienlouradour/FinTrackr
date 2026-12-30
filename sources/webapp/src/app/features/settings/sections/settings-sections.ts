@@ -1,5 +1,5 @@
 import { Type } from '@angular/core';
-import { lucidePalette, lucideWallet } from '@ng-icons/lucide';
+import { lucidePalette } from '@ng-icons/lucide';
 
 export interface SettingsSection {
   path: string;
@@ -10,19 +10,10 @@ export interface SettingsSection {
   loadComponent: () => Promise<Type<unknown>>;
 }
 
-export const settingsIcons = { lucidePalette, lucideWallet };
+export const settingsIcons = { lucidePalette };
 
 /** The first section is the one shown by default. */
 export const settingsSections: SettingsSection[] = [
-  {
-    path: 'accounts',
-    title: 'settings.accounts.title',
-    icon: 'lucideWallet',
-    loadComponent: () =>
-      import('./accounts-settings/accounts-settings').then(
-        m => m.AccountsSettings
-      ),
-  },
   {
     path: 'appearance',
     title: 'settings.appearance.title',

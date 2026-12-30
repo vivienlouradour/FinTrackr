@@ -1,4 +1,10 @@
 {
+  "common": {
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "loading": "Chargement",
+    "retry": "Réessayer"
+  },
   "language": {
     "label": "Langue"
   },
@@ -18,12 +24,67 @@
   "dashboard": {
     "title": "Tableau de bord"
   },
+  "accounts": {
+    "title": "Comptes",
+    "add": "Ajouter un compte",
+    "editNamed": "Modifier le compte {{ name }}",
+    "deleteNamed": "Supprimer le compte {{ name }}",
+    "type": {
+      "Crypto": "Crypto"
+    },
+    "currency": {
+      "EUR": "Euro (EUR)"
+    },
+    "summary": {
+      "empty": "Aucune transaction",
+      "text": "{{ transactions }} sur {{ holdings }}",
+      "transactions": {
+        "one": "{{ count }} transaction",
+        "other": "{{ count }} transactions"
+      },
+      "holdings": {
+        "one": "{{ count }} position",
+        "other": "{{ count }} positions"
+      }
+    },
+    "error": {
+      "title": "Impossible de charger les comptes",
+      "description": "Vérifiez que le serveur est démarré, puis réessayez."
+    },
+    "detail": {
+      "title": "Compte",
+      "description": "Description",
+      "notFound": "Compte introuvable",
+      "notFoundDescription": "Il a peut-être été supprimé."
+    },
+    "form": {
+      "createTitle": "Nouveau compte",
+      "editTitle": "Modifier le compte",
+      "name": "Nom",
+      "type": "Type",
+      "currency": "Devise",
+      "description": "Description (facultatif)",
+      "create": "Créer",
+      "save": "Enregistrer",
+      "nameRequired": "Saisissez un nom.",
+      "nameTaken": "Un autre compte porte déjà ce nom.",
+      "saveFailed": "Le compte n’a pas pu être enregistré. Réessayez."
+    },
+    "deletion": {
+      "title": "Supprimer le compte « {{ name }} » ?",
+      "description": "Le compte sera définitivement supprimé. Cette action est irréversible.",
+      "transactions": {
+        "one": "{{ count }} transaction de ce compte sera aussi supprimée.",
+        "other": "Les {{ count }} transactions de ce compte seront aussi supprimées."
+      },
+      "typeName": "Pour confirmer, saisissez le nom du compte :",
+      "confirm": "Supprimer le compte",
+      "failed": "Le compte n’a pas pu être supprimé. Réessayez."
+    }
+  },
   "settings": {
     "title": "Paramètres",
     "sections": "Groupes de paramètres",
-    "accounts": {
-      "title": "Comptes"
-    },
     "appearance": {
       "title": "Apparence"
     }
