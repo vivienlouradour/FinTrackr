@@ -3,3 +3,4 @@
 
 # Collapsed in the diffs of pull requests
 sources/webapp/src/app/api/generate/** linguist-generated
+sources/webapp/libs/** linguist-generated
